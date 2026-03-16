@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPal - Onboarding 3</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .onboarding-content {
+            text-align: center;
+            padding-top: 100px;
+        }
+        .illu-box {
+            height: 250px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .dot-nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 40px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #DDE2E6;
+            border-radius: 50%;
+        }
+        .dot.active {
+            background: var(--paypal-blue);
+            width: 24px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+        <div class="content onboarding-content">
+            <div class="illu-box">
+                <img src="https://img.freepik.com/free-vector/shoppping-concept-illustration_114360-1110.jpg" style="width: 200px; height: auto;">
+            </div>
+            <h2 style="font-size: 24px; margin-bottom: 12px;">Shop worry free<br>with paypal</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 40px; line-height: 1.6;">Up to 10 days of buyer protection<br>no need to top up your wallet<br>free return shipping and faster</p>
+            
+            <div class="dot-nav">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot active"></div>
+            </div>
+            
+            <button class="btn btn-primary" style="margin-bottom: 15px;">Next</button>
+            <p style="color: var(--text-muted); font-size: 14px; font-weight: 600;">Skip</p>
+        </div>
+    </div>
+</body>
+</html>

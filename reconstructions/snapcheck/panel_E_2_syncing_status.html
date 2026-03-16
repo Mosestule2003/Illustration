@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Syncing</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .sync-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px;
+        }
+
+        .sync-modal {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: 24px;
+            padding: 48px 24px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .spinner-minimal {
+            width: 56px;
+            height: 56px;
+            border: 3px solid var(--gray-50);
+            border-top: 3px solid var(--black);
+            border-radius: 50%;
+            margin: 0 auto 32px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .progress-bar-container {
+            height: 4px;
+            background: var(--gray-50);
+            border-radius: 2px;
+            margin-top: 24px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--black);
+            width: 65%;
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="sync-overlay">
+            <div class="sync-modal">
+                <div class="spinner-minimal"></div>
+                <h2 style="font-size: 22px; margin-bottom: 8px;">Syncing Files</h2>
+                <p class="text-sm">Uploading 12 high-resolution audit frames.</p>
+                
+                <div class="progress-bar-container">
+                    <div class="progress-fill"></div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 12px; font-size: 11px; font-weight: 800; color: var(--gray-500);">
+                    <span>65% COMPLETE</span>
+                    <span>8.4 MB / 12 MB</span>
+                </div>
+
+                <div style="margin-top: 48px;">
+                    <button class="btn btn-outline" style="border: none; color: var(--gray-500);">Minimize for background sync</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

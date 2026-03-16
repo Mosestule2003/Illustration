@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Premium Manager Node</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .p-canvas {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--s-6);
+            background: var(--gray-25);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--s-4);
+            margin-bottom: var(--s-8);
+        }
+
+        .metric-card {
+            padding: var(--s-6);
+            background: var(--white);
+            border-radius: var(--r-xl);
+            display: flex;
+            flex-direction: column;
+            gap: var(--s-2);
+            text-decoration: none;
+            color: var(--black);
+            border: 1px solid var(--gray-50);
+            box-shadow: var(--shadow-sm);
+            transition: var(--trans);
+        }
+
+        .metric-card:active { transform: scale(0.96); box-shadow: none; }
+
+        .metric-value {
+            font-family: 'Inter', sans-serif;
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.04em;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            letter-spacing: 0.05em;
+        }
+
+        .notification-card {
+            background: var(--white);
+            border-radius: var(--r-xl);
+            padding: var(--s-5);
+            display: flex;
+            align-items: center;
+            gap: var(--s-4);
+            margin-bottom: var(--s-3);
+            text-decoration: none;
+            color: var(--black);
+            border: 1px solid var(--gray-50);
+            box-shadow: var(--shadow-sm);
+            transition: var(--trans);
+        }
+
+        .notification-card:active { transform: scale(0.98); background: var(--gray-50); }
+
+        .critical-indicator {
+            width: 12px;
+            height: 12px;
+            background: var(--brand-danger);
+            border-radius: var(--r-full);
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(255, 59, 48, 0.3);
+        }
+
+        .badge-premium {
+            padding: 4px 10px;
+            background: var(--gray-50);
+            border-radius: var(--r-full);
+            color: var(--gray-600);
+            font-size: 11px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="signal-group">
+                <span>📶</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <div class="p-canvas no-scrollbar">
+            <header style="margin-bottom: var(--s-8);">
+                <div class="stack-h" style="justify-content: space-between; align-items: center;">
+                    <div class="stack-v">
+                        <h5 style="color: var(--brand-secondary); font-size: 11px;">MONDAY, JUNE 22</h5>
+                        <h1 style="font-size: 32px;">Insight Hub</h1>
+                    </div>
+                    <a href="panel_1_4_sidebar_manager.html" style="text-decoration: none; width: 48px; height: 48px; background: var(--black); color: var(--brand-accent); border-radius: 14px; display: flex; justify-content: center; align-items: center; font-size: 20px;">☰</a>
+                </div>
+            </header>
+
+            <div class="metric-grid">
+                <a href="panel_B_7_escalation_history.html" class="metric-card animate-fade">
+                    <span class="metric-label">Open Claims</span>
+                    <span class="metric-value">08</span>
+                </a>
+                <a href="panel_B_9_pending_approval.html" class="metric-card animate-fade" style="animation-delay: 0.1s;">
+                    <span class="metric-label">Live Audits</span>
+                    <span class="metric-value">24</span>
+                </a>
+            </div>
+
+            <div class="stack-v gap-4">
+                <div class="stack-h" style="justify-content: space-between; align-items: center; margin-bottom: var(--s-2);">
+                    <h3>Needs Attention</h3>
+                    <a href="panel_B_8_task_assignment.html" style="color: var(--brand-secondary); font-weight: 700; font-size: 14px; text-decoration: none;">Assign Tasks</a>
+                </div>
+                
+                <a href="panel_B_2_review_center.html" class="notification-card animate-fade" style="animation-delay: 0.2s;">
+                    <div class="critical-indicator"></div>
+                    <div class="flex-1">
+                        <h4 style="font-size: 16px;">Modern Loft 4B</h4>
+                        <p style="font-size: 13px; color: var(--gray-500); margin-top: 2px;">$450 Recovery • High Priority</p>
+                    </div>
+                    <div class="badge-premium">Flagged</div>
+                </a>
+
+                <a href="panel_B_3_ghost_comparison.html" class="notification-card animate-fade" style="animation-delay: 0.3s;">
+                    <div class="critical-indicator"></div>
+                    <div class="flex-1">
+                        <h4 style="font-size: 16px;">Waterfront Suite</h4>
+                        <p style="font-size: 13px; color: var(--gray-500); margin-top: 2px;">Audit Failed • Spatial Mismatch</p>
+                    </div>
+                    <div class="badge-premium">Critical</div>
+                </a>
+            </div>
+
+            <div class="stack-v" style="margin-top: var(--s-10);">
+                <a href="panel_1_6_chat_list.html" class="btn btn-black">Broadcast to Field Crew</a>
+            </div>
+
+            <div style="height: 100px;"></div>
+        </div>
+    </div>
+</body>
+</html>

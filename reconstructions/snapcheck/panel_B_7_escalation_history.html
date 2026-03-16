@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Claim Tracking</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .p-canvas-spacious {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--s-12) var(--s-8) var(--s-8);
+        }
+
+        .claim-node-spacious {
+            padding: var(--s-8);
+            background: var(--white);
+            border: 1px solid var(--gray-50);
+            border-radius: var(--r-2xl);
+            margin-bottom: var(--s-6);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .node-header-spacious {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--s-6);
+        }
+
+        .stat-badge-elite {
+            padding: 6px 14px;
+            border-radius: var(--r-full);
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .stat-paid { background: #EEFBF4; color: var(--brand-success); }
+        .stat-review { background: #FFF9E6; color: #D97706; }
+        .stat-denied { background: #FFF5F5; color: var(--brand-danger); }
+
+        .stat-row-elite {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--s-6);
+            padding-top: var(--s-6);
+            border-top: 1px solid var(--gray-50);
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="p-canvas-spacious">
+            <div style="display: flex; align-items: center; gap: var(--s-6); margin-bottom: var(--s-10);">
+                <a href="panel_B_1_manager_dashboard.html" style="text-decoration: none; font-size: 32px; color: var(--black);">←</a>
+                <h1 style="font-size: 36px; line-height: 1.1;">Claim<br>History</h1>
+            </div>
+
+            <div class="stack-v">
+                <div class="claim-node-spacious">
+                    <div class="node-header-spacious">
+                        <div>
+                            <h4 style="font-size: 18px; font-weight: 800;">#Airbnb-1592</h4>
+                            <p style="font-size: 13px; color: var(--gray-500); margin-top: 2px;">Modern Loft 4B • Countertop</p>
+                        </div>
+                        <span class="stat-badge-elite stat-paid">Settled</span>
+                    </div>
+                    <div class="stat-row-elite">
+                        <div class="stack-v gap-1">
+                            <span class="input-label" style="font-size: 9px; letter-spacing: 0.1em;">RECOVERED</span>
+                            <span style="font-size: 19px; font-weight: 800; letter-spacing: -0.02em;">$450.00</span>
+                        </div>
+                        <div class="stack-v gap-1">
+                            <span class="input-label" style="font-size: 9px; letter-spacing: 0.1em;">EVIDENCE</span>
+                            <a href="#" style="font-size: 13px; font-weight: 800; color: var(--black); text-decoration: underline;">View Log</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="claim-node-spacious">
+                    <div class="node-header-spacious">
+                        <div>
+                            <h4 style="font-size: 18px; font-weight: 800;">#VRBO-9821</h4>
+                            <p style="font-size: 13px; color: var(--gray-500); margin-top: 2px;">Waterfront C8 • Appliances</p>
+                        </div>
+                        <span class="stat-badge-elite stat-review">In Review</span>
+                    </div>
+                    <div class="stat-row-elite">
+                        <div class="stack-v gap-1">
+                            <span class="input-label" style="font-size: 9px; letter-spacing: 0.1em;">REQUESTED</span>
+                            <span style="font-size: 19px; font-weight: 800; letter-spacing: -0.02em;">$1,240.00</span>
+                        </div>
+                        <div class="stack-v gap-1">
+                            <span class="input-label" style="font-size: 9px; letter-spacing: 0.1em;">QUEUE POS.</span>
+                            <span style="font-size: 13px; font-weight: 800; color: var(--gray-400);">#4 IN SECTOR</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

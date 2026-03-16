@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Portfolio Health</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .p-canvas-spacious {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--s-12) var(--s-8) var(--s-10);
+        }
+
+        .health-hero-elite {
+            padding: var(--s-10);
+            background: var(--brand-success);
+            color: var(--white);
+            border-radius: var(--r-2xl);
+            margin-bottom: var(--s-10);
+            text-align: center;
+        }
+
+        .risk-node-spacious {
+            padding: var(--s-8);
+            background: var(--white);
+            border: 1px solid var(--gray-50);
+            border-radius: var(--r-2xl);
+            margin-bottom: var(--s-6);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .progress-rail-elite {
+            height: 12px;
+            background: var(--gray-50);
+            border-radius: var(--r-full);
+            width: 100%;
+            margin-top: var(--s-4);
+            overflow: hidden;
+            border: 1px solid var(--gray-100);
+        }
+
+        .progress-meter-elite {
+            height: 100%;
+            border-radius: var(--r-full);
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="p-canvas-spacious">
+            <div style="display: flex; align-items: center; gap: var(--s-6); margin-bottom: var(--s-10);">
+                <a href="panel_C_1_owner_dashboard.html" style="text-decoration: none; font-size: 32px; color: var(--black);">←</a>
+                <h1 style="font-size: 36px; line-height: 1.1;">Portfolio<br>Health</h1>
+            </div>
+
+            <div class="health-hero-elite">
+                <div style="font-size: 11px; font-weight: 800; opacity: 0.8; letter-spacing: 0.15em; margin-bottom: 4px;">GLOBAL RATING</div>
+                <div style="font-size: 64px; font-weight: 800; letter-spacing: -0.04em;">A+</div>
+                <div style="font-size: 14px; font-weight: 700; margin-top: 4px;">98.2% Asset Integrity</div>
+            </div>
+
+            <div class="stack-v">
+                <p class="input-label" style="font-size: 10px; letter-spacing: 0.12em; margin-bottom: var(--s-6); padding-left: var(--s-2);">SEGMENT HEALTH DRILLDOWN</p>
+
+                <div class="risk-node-spacious">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                        <h4 style="font-size: 18px; font-weight: 800;">Luxury Lofts</h4>
+                        <span style="font-size: 16px; font-weight: 800;">99.4%</span>
+                    </div>
+                    <div class="progress-rail-elite">
+                        <div class="progress-meter-elite" style="width: 99.4%; background: var(--brand-success);"></div>
+                    </div>
+                    <p style="font-size: 12px; color: var(--gray-400); margin-top: var(--s-4);">12 Assets • 0 Critical Issues</p>
+                </div>
+
+                <div class="risk-node-spacious">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                        <h4 style="font-size: 18px; font-weight: 800;">Midscale Suites</h4>
+                        <span style="font-size: 16px; font-weight: 800;">94.2%</span>
+                    </div>
+                    <div class="progress-rail-elite">
+                        <div class="progress-meter-elite" style="width: 94.2%; background: var(--brand-accent);"></div>
+                    </div>
+                    <p style="font-size: 12px; color: var(--gray-400); margin-top: var(--s-4);">24 Assets • 2 Active Claims</p>
+                </div>
+
+                <div class="risk-node-spacious">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                        <h4 style="font-size: 18px; font-weight: 800;">Standard Units</h4>
+                        <span style="font-size: 16px; font-weight: 800;">97.8%</span>
+                    </div>
+                    <div class="progress-rail-elite">
+                        <div class="progress-meter-elite" style="width: 97.8%; background: var(--brand-success);"></div>
+                    </div>
+                    <p style="font-size: 12px; color: var(--gray-400); margin-top: var(--s-4);">6 Assets • 0 Issues</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

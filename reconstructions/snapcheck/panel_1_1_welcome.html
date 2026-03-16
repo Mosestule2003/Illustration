@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Welcome</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .welcome-canvas {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 var(--s-10);
+        }
+
+        .logo-box {
+            width: 80px;
+            height: 80px;
+            background: var(--brand-accent);
+            border-radius: var(--r-xl);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: var(--s-8);
+            box-shadow: 0 10px 30px rgba(185, 255, 102, 0.3);
+        }
+
+        .welcome-canvas h1 {
+            font-size: 42px;
+            margin-bottom: var(--s-4);
+        }
+
+        .welcome-canvas p {
+            font-size: 18px;
+            color: var(--gray-500);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="signal-group">
+                <span>📶</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <div class="welcome-canvas animate-fade">
+            <div class="logo-box">S</div>
+            <h1>Snapcheck.</h1>
+            <p>Spatial Intelligence for Modern Real Estate Operations.</p>
+        </div>
+
+        <div class="p-container" style="padding-bottom: var(--s-12);">
+            <a href="panel_1_0_onboarding_1.html" class="btn btn-black">Get Started</a>
+        </div>
+    </div>
+</body>
+
+</html>

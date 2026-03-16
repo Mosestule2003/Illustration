@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Inspector Navigation</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .sidebar-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+        }
+
+        .sidebar-drawer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 100%;
+            background: var(--slate);
+            color: var(--white);
+            z-index: 201;
+            display: flex;
+            flex-direction: column;
+            border-right: var(--border-bold);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+        .nav-section-label {
+            padding: var(--s-6) var(--s-6) var(--s-2);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--gray-400);
+            letter-spacing: 0.1em;
+        }
+
+        .nav-sidebar-link {
+            padding: var(--s-4) var(--s-6);
+            display: flex;
+            align-items: center;
+            gap: var(--s-4);
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-sidebar-link:active { background: rgba(255,255,255,0.05); }
+        .nav-sidebar-link.active { background: var(--brand-accent); color: var(--black); }
+        .nav-sidebar-link.active svg { stroke: var(--black); }
+
+        .nav-sidebar-link svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--white);
+            stroke-width: 2.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="sidebar-overlay"></div>
+        <div class="sidebar-drawer">
+            <div style="padding: var(--s-10) var(--s-6) var(--s-6); background: var(--black);">
+                <div style="display: flex; align-items: center; gap: var(--s-4);">
+                    <div style="width: 50px; height: 50px; border-radius: var(--r-md); background: var(--brand-accent); color: var(--black); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 20px; border: var(--border-bold);">MB</div>
+                    <div>
+                        <h3 style="font-size: 18px; color: var(--white);">Marcus Bell</h3>
+                        <p style="font-size: 12px; color: var(--brand-accent); font-weight: 700; text-transform: uppercase;">Field Inspector</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y">
+                <div class="nav-section-label">Main Nodes</div>
+                <a href="panel_A_1_task_dashboard.html" class="nav-sidebar-link active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Taskboard
+                </a>
+                <a href="panel_1_6_chat_list.html" class="nav-sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Internal Comms
+                </a>
+                
+                <div class="nav-section-label">Spatial Services</div>
+                <a href="panel_A_4_ar_ghost_view.html" class="nav-sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    AR Viewport
+                </a>
+                <a href="#" class="nav-sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Geofence Sync
+                </a>
+
+                <div class="nav-section-label">Account</div>
+                <a href="panel_1_5_settings.html" class="nav-sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Settings
+                </a>
+            </div>
+            
+            <div style="padding: var(--s-6); border-top: 1px solid rgba(255,255,255,0.1);">
+                <a href="panel_1_1_welcome.html" class="nav-sidebar-link" style="color: var(--brand-danger); padding: 0;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand-danger)" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

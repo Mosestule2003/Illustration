@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Connection Warning</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .warning-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px;
+        }
+
+        .warning-box {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 24px;
+            padding: 40px 24px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .icon-signal {
+            width: 64px;
+            height: 64px;
+            background: var(--gray-50);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            margin: 0 auto 32px;
+            border: 1px solid var(--gray-100);
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 NO SIGNAL</span>
+        </div>
+
+        <div class="warning-overlay">
+            <div class="warning-box">
+                <div class="icon-signal">🛰️</div>
+                <h2 style="margin-bottom: 12px;">Signal Loss</h2>
+                <p class="text-sm" style="line-height: 1.6; margin-bottom: 32px;">You are currently offline. All evidence will be secured in the local buffer and synced once connection is restored.</p>
+                
+                <div class="stack-v gap-12">
+                    <button class="btn btn-primary">Proceed Offline</button>
+                    <button class="btn btn-outline" style="height: 48px;">Retry Connection</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

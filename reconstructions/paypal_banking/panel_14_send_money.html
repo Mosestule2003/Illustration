@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPal - Send Money</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .amount-display {
+             text-align: center;
+             margin: 40px 0;
+        }
+        .amount-display h2 {
+            font-size: 36px;
+            font-weight: 800;
+        }
+        .recents {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .recent-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background: #F5F7F9;
+            border-radius: 15px;
+        }
+        .mini-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--paypal-blue);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+        }
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: #F5F7F9;
+            padding: 20px;
+            border-radius: 30px 30px 0 0;
+            margin: 0 -25px;
+        }
+        .key {
+            padding: 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+             <span>9:41</span>
+             <span>📶 🔋</span>
+        </div>
+        <div style="padding: 20px; display: flex; align-items: center;">
+             <button style="background: none; border: none; font-size: 24px;">←</button>
+             <h2 style="font-size: 14px; flex: 1; text-align: center;">Send Money</h2>
+        </div>
+        <div class="content">
+            <div class="amount-display">
+                <p style="font-size: 14px; color: var(--text-muted);">Amount to Send</p>
+                <h2>$ 2,420.00</h2>
+            </div>
+            
+            <p style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Recent Send</p>
+            <div class="recents">
+                <div class="recent-item">
+                    <div class="mini-avatar">D</div>
+                    <span style="font-size: 12px; font-weight: 600;">Domi Abisatya</span>
+                    <span style="flex: 1; text-align: right; color: var(--text-muted); font-size: 10px;">•••• 4325</span>
+                </div>
+                <div class="recent-item">
+                    <div class="mini-avatar">D</div>
+                    <span style="font-size: 12px; font-weight: 600;">Domi Abisatya</span>
+                    <span style="flex: 1; text-align: right; color: var(--text-muted); font-size: 10px;">•••• 4325</span>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" style="margin-bottom: 20px;">Send Money</button>
+            
+            <div class="keypad">
+                <div class="key">1</div><div class="key">2</div><div class="key">3</div>
+                <div class="key">4</div><div class="key">5</div><div class="key">6</div>
+                <div class="key">7</div><div class="key">8</div><div class="key">9</div>
+                <div class="key">*</div><div class="key">0</div><div class="key">⌫</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

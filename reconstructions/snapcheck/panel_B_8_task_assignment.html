@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Internal Assignment</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .p-canvas-spacious {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--s-12) var(--s-8) var(--s-8);
+        }
+
+        .select-node-elite {
+            padding: var(--s-6);
+            background: var(--white);
+            border: 1px solid var(--gray-50);
+            border-radius: var(--r-2xl);
+            display: flex;
+            align-items: center;
+            gap: var(--s-6);
+            cursor: pointer;
+            box-shadow: var(--shadow-subtle);
+            transition: all 0.2s ease;
+        }
+
+        .select-node-elite:active { transform: scale(0.98); }
+
+        .priority-tile-elite {
+            flex: 1;
+            height: 64px;
+            border-radius: var(--r-xl);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .priority-active {
+            background: var(--black);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .priority-inactive {
+            background: var(--gray-25);
+            color: var(--gray-400);
+            border: 1px solid var(--gray-50);
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="p-canvas-spacious">
+            <div style="display: flex; align-items: center; gap: var(--s-6); margin-bottom: var(--s-10);">
+                <a href="panel_B_1_manager_dashboard.html" style="text-decoration: none; font-size: 32px; color: var(--black);">←</a>
+                <h1 style="font-size: 36px; line-height: 1.1;">Audit<br>Assignment</h1>
+            </div>
+
+            <div class="stack-v gap-10">
+                <div class="stack-v gap-4">
+                    <p class="input-label" style="font-size: 10px; letter-spacing: 0.12em; padding-left: var(--s-2);">SELECT ASSET</p>
+                    <div class="select-node-elite">
+                        <div style="width: 56px; height: 56px; background: var(--gray-25); border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--gray-100);">
+                             <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=200" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="flex-1">
+                            <h4 style="font-size: 17px; font-weight: 700;">Modern Loft 4B</h4>
+                            <p style="font-size: 12px; color: var(--gray-400); margin-top: 2px;">1248 Oak St, Vancouver</p>
+                        </div>
+                        <span style="font-size:24px; color: var(--gray-200);">›</span>
+                    </div>
+                </div>
+
+                <div class="stack-v gap-4">
+                    <p class="input-label" style="font-size: 10px; letter-spacing: 0.12em; padding-left: var(--s-2);">ASSIGN AUDITOR</p>
+                    <div class="select-node-elite" style="border-color: var(--black);">
+                        <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--gray-50); display: flex; justify-content: center; align-items: center; font-size: 20px; border: 1px solid var(--gray-100);">👤</div>
+                        <div class="flex-1">
+                            <h4 style="font-size: 16px; font-weight: 700;">Abdul M.</h4>
+                            <p style="font-size: 11px; color: var(--brand-success); font-weight: 800; margin-top: 2px;">NEARBY • 0.4 MILES</p>
+                        </div>
+                        <div style="width: 24px; height: 24px; border: 2px solid var(--black); border-radius: 50%; display: flex; justify-content: center; align-items: center;">
+                            <div style="width: 14px; height: 14px; background: var(--black); border-radius: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stack-v gap-4">
+                    <p class="input-label" style="font-size: 10px; letter-spacing: 0.12em; padding-left: var(--s-2);">FIELD PRIORITY</p>
+                    <div style="display: flex; gap: var(--s-4);">
+                        <div class="priority-tile-elite priority-inactive">STANDARD</div>
+                        <div class="priority-tile-elite priority-active">URGENT</div>
+                    </div>
+                </div>
+
+                <div class="stack-v gap-4">
+                    <p class="input-label" style="font-size: 10px; letter-spacing: 0.12em; padding-left: var(--s-2);">INTERNAL BRIEF</p>
+                    <textarea class="pill-input-elite" style="height: 140px; border-radius: var(--r-2xl); padding: var(--s-6); font-size: 15px;" placeholder="Provide specific logistics directives..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-container" style="padding-bottom: var(--s-16); padding-top: var(--s-4);">
+            <button class="btn btn-black">Confirm Dispatch ➔</button>
+        </div>
+    </div>
+</body>
+</html>

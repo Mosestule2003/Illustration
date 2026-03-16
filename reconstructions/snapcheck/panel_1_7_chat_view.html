@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Premium Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+        }
+
+        .chat-header {
+            padding: var(--s-12) var(--s-6) var(--s-4);
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-50);
+            display: flex;
+            align-items: center;
+            gap: var(--s-4);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--s-6);
+            display: flex;
+            flex-direction: column;
+            gap: var(--s-3);
+            background: var(--gray-25);
+        }
+
+        .bubble {
+            max-width: 75%;
+            padding: var(--s-4) var(--s-5);
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.45;
+            position: relative;
+        }
+
+        .bubble-received {
+            background: var(--white);
+            color: var(--black);
+            align-self: flex-start;
+            border-radius: 20px 20px 20px 5px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .bubble-sent {
+            background: var(--brand-secondary);
+            color: var(--white);
+            align-self: flex-end;
+            border-radius: 20px 20px 5px 20px;
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.2);
+        }
+
+        .chat-input-dock {
+            padding: var(--s-4) var(--s-6) var(--s-10);
+            background: var(--white);
+            display: flex;
+            gap: var(--s-3);
+            align-items: center;
+            border-top: 1px solid var(--gray-50);
+        }
+
+        .ios-input {
+            flex: 1;
+            height: 48px;
+            background: var(--gray-50);
+            border-radius: var(--r-full);
+            padding: 0 var(--s-5);
+            font-size: 15px;
+            border: 1px solid var(--gray-100);
+            outline: none;
+            transition: var(--trans);
+        }
+
+        .ios-input:focus { border-color: var(--brand-secondary); background: var(--white); }
+
+        .ios-send-btn {
+            width: 44px;
+            height: 44px;
+            background: var(--brand-secondary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body style="background: var(--white);">
+    <div class="iphone-14">
+        <div class="chat-container">
+            <div class="chat-header">
+                <a href="panel_1_6_chat_list.html" style="text-decoration: none; color: var(--black); font-size: 24px;">←</a>
+                <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(185, 255, 102, 0.2); display: flex; justify-content: center; align-items: center; font-weight: 700;">SJ</div>
+                <div class="flex-1">
+                    <h4 style="font-size: 16px;">Sarah Jenkins</h4>
+                    <div class="stack-h" style="align-items: center; gap: 6px;">
+                        <span style="width: 6px; height: 6px; background: var(--brand-success); border-radius: 50%;"></span>
+                        <p style="font-size: 11px; color: var(--gray-500); font-weight: 700; text-transform: uppercase;">Active Now</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-messages no-scrollbar">
+                <div class="bubble bubble-received animate-fade">
+                    Hey Abdul, have you checked the master bath in Unit 4B?
+                </div>
+
+                <div class="bubble bubble-sent animate-fade" style="animation-delay: 0.1s;">
+                    Yes, Sarah. I'm there now. AR highlighting a minor discrepancy in the basin seal.
+                </div>
+
+                <div class="bubble bubble-received animate-fade" style="animation-delay: 0.2s;">
+                    Accurate evidence is key for recovery. Flag it high priority please.
+                </div>
+
+                <div class="bubble bubble-sent animate-fade" style="animation-delay: 0.3s;">
+                    Done. Syncing to dashboard now.
+                </div>
+            </div>
+
+            <div class="chat-input-dock">
+                <button style="border: none; background: none; color: var(--brand-secondary); font-size: 28px; font-weight: 300;">+</button>
+                <input type="text" class="ios-input" placeholder="Message...">
+                <button class="ios-send-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

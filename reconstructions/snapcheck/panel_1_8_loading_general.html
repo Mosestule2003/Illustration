@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Syncing</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .loading-fullscreen {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--s-10);
+            text-align: center;
+        }
+
+        .sync-pulse {
+            width: 64px;
+            height: 64px;
+            background: var(--black);
+            border-radius: var(--r-full);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: var(--s-8);
+            animation: syncPulse 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes syncPulse {
+            0% { transform: scale(0.8); opacity: 0.5; box-shadow: 0 0 0 0 rgba(0,0,0,0.1); }
+            50% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 20px rgba(0,0,0,0); }
+            100% { transform: scale(0.8); opacity: 0.5; box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+        }
+
+        .telemetry-text {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-500);
+            margin-top: var(--s-6);
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="loading-fullscreen">
+            <div class="sync-pulse">
+                <span style="color: white; font-size: 24px;">◯</span>
+            </div>
+            <h1 style="font-size: 24px;">Synchronizing...</h1>
+            <p style="font-size: 14px; color: var(--gray-500); max-width: 200px;">Updating secure audit logs and platform state.</p>
+            
+            <div class="telemetry-text">Encryption Active • Cloud Node-04</div>
+        </div>
+    </div>
+</body>
+</html>

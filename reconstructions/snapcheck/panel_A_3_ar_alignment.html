@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - AR Alignment</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .camera-viewport-elite {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=1000') center/cover;
+            z-index: 1;
+        }
+
+        .hud-canvas {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .telemetry-row {
+            position: absolute;
+            top: var(--s-16);
+            left: var(--s-8);
+            right: var(--s-8);
+            display: flex;
+            justify-content: space-between;
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        .spatial-reticle {
+            width: 260px;
+            height: 260px;
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .target-corner {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border: 2px solid white;
+        }
+
+        .t-tl { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+        .t-tr { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+        .t-bl { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+        .t-br { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+        .shutter-dock-spacious {
+            position: absolute;
+            bottom: var(--s-14);
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--s-12);
+            z-index: 10;
+        }
+
+        .shutter-outer-elite {
+            width: 88px;
+            height: 88px;
+            border-radius: var(--r-full);
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid white;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .shutter-outer-elite:active { transform: scale(0.9); }
+
+        .shutter-inner-elite {
+            width: 68px;
+            height: 68px;
+            background: white;
+            border-radius: var(--r-full);
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14" style="background: black;">
+        <div class="status-bar" style="color: white; z-index: 10;">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="camera-viewport-elite"></div>
+
+        <div class="hud-canvas">
+            <div class="telemetry-row">
+                <div class="stack-v gap-1">
+                    <span>POS: 42.0 // CALIBRATED</span>
+                    <span style="color: var(--brand-accent);">ENGINE: ACTIVE</span>
+                </div>
+                <span>ISO 400 • F2.0</span>
+            </div>
+
+            <div class="spatial-reticle">
+                <div class="target-corner t-tl"></div>
+                <div class="target-corner t-tr"></div>
+                <div class="target-corner t-bl"></div>
+                <div class="target-corner t-br"></div>
+                
+                <p style="position: absolute; bottom: -48px; color: white; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-align: center; width: 200px;">
+                    ALIGN WITH COUNTER SURFACE BASELINE
+                </p>
+            </div>
+        </div>
+
+        <div class="shutter-dock-spacious">
+            <a href="panel_A_2_unit_detail.html" style="text-decoration: none; color: white; font-size: 24px;">✕</a>
+            <a href="panel_A_4_ar_ghost_view.html">
+                <div class="shutter-outer-elite">
+                    <div class="shutter-inner-elite"></div>
+                </div>
+            </a>
+            <div style="color: white; font-size: 24px;">💡</div>
+        </div>
+    </div>
+</body>
+</html>

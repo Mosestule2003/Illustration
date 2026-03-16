@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPal - OTP Verify</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .otp-row { display: flex; justify-content: space-between; gap: 12px; margin: 40px 0; }
+        .otp-box { 
+            flex: 1; height: 64px; 
+            background: #E9F0FD; 
+            border-radius: 12px; 
+            display: flex; justify-content: center; align-items: center; 
+            font-size: 24px; font-weight: 800; color: var(--primary);
+        }
+        .otp-box.active { border: 2px solid var(--primary); background: white; }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+        
+        <div style="padding: 20px 24px;">
+            <div style="font-size: 24px; cursor: pointer;">←</div>
+        </div>
+
+        <div class="content">
+            <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 8px;">OTP<br>Verify!</h2>
+            <p style="color: var(--text-muted); font-size: 14px; line-height: 1.5;">Enter 4-digit code we have sent to at<br><span style="color: var(--text-main); font-weight: 700;">+62-81-456-7890 ✎</span></p>
+
+            <div class="otp-row">
+                <div class="otp-box">5</div>
+                <div class="otp-box">2</div>
+                <div class="otp-box active">3</div>
+                <div class="otp-box">4</div>
+            </div>
+
+            <p style="text-align: center; color: var(--text-muted); font-size: 13px; margin-bottom: 40px;">This session will end in <span style="color: var(--primary); font-weight: 700;">60 seconds</span><br>Did't get code? <span style="color: var(--primary); font-weight: 700;">Resend code</span></p>
+
+            <button class="btn btn-primary">Continue</button>
+        </div>
+    </div>
+</body>
+</html>

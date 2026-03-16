@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPal - Transfer</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .transfer-btn {
+            background: var(--paypal-dark);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+            width: 100%;
+            border: none;
+            text-align: left;
+        }
+        .transfer-btn-alt {
+            background: var(--paypal-blue);
+        }
+        .avatar-scroll {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        .avatar-circle {
+            width: 64px;
+            height: 64px;
+            background: #F5F7F9;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: var(--paypal-blue);
+            border: 2px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>11:35</span>
+            <span>📶 🔋</span>
+        </div>
+        <div style="padding: 20px;">
+            <button style="background: none; border: none; font-size: 24px;">←</button>
+            <h2 style="font-size: 14px; text-align: center; margin-top: -24px;">Transfer</h2>
+        </div>
+        <div class="content">
+            <h3 style="font-size: 20px; margin-bottom: 20px;">Where<br>to Send</h3>
+            
+            <button class="transfer-btn">
+                <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 10px; display: flex; justify-content: center; align-items: center;">📲</div>
+                <span style="font-weight: 600;">Wallet to Other</span>
+            </button>
+            
+            <button class="transfer-btn transfer-btn-alt">
+                <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 10px; display: flex; justify-content: center; align-items: center;">🏦</div>
+                <span style="font-weight: 600;">Wallet to Bank</span>
+            </button>
+            
+            <p style="font-size: 14px; font-weight: 600; margin-top: 30px; margin-bottom: 15px;">Recent Transaction</p>
+            <div class="avatar-scroll">
+                <div class="avatar-circle">D</div>
+                <div class="avatar-circle">D</div>
+                <div class="avatar-circle" style="background: var(--paypal-dark); color: white;">+</div>
+            </div>
+            
+             <div class="avatar-scroll" style="margin-top: 20px;">
+                <div class="avatar-circle" style="background: var(--paypal-blue); color: white;">D</div>
+                <div class="avatar-circle">D</div>
+            </div>
+        </div>
+        <div class="nav-bar">
+            <div class="icon active">🏠</div>
+            <div class="icon">📈</div>
+            <div class="icon">💬</div>
+            <div class="icon">👤</div>
+        </div>
+    </div>
+</body>
+</html>

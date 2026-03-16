@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPal - Paid Success</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .paid-header {
+            background: var(--paypal-blue);
+            color: white;
+            padding: 40px 25px;
+            border-radius: 0 0 30px 30px;
+            text-align: left;
+        }
+        .status-pill {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar" style="color: white; background: var(--paypal-blue);">
+            <span>11:35</span>
+            <span>📶 🔋</span>
+        </div>
+        <div class="paid-header">
+            <p style="font-size: 14px; opacity: 0.8;">MONEY PAID</p>
+            <h2 style="font-size: 32px; font-weight: 700;">$ 8,420.00</h2>
+            <div class="status-pill">✓ Success</div>
+        </div>
+        <div class="content" style="padding-top: 30px;">
+            <p style="font-weight: 700; margin-bottom: 15px;">Paid to:</p>
+            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 30px;">
+                <div style="width: 50px; height: 50px; background: var(--paypal-blue); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white;">P</div>
+                <div>
+                     <p style="font-weight: 800;">Paypal Wallet</p>
+                     <p style="font-size: 12px; color: var(--text-muted);">Reference ID: PAY-123456789</p>
+                </div>
+            </div>
+            
+            <div class="detail-row">
+                <span style="color: var(--text-muted);">From</span>
+                <span style="font-weight: 600;">Dr. Lal Pathlabs</span>
+            </div>
+            <div class="detail-row">
+                <span style="color: var(--text-muted);">Date</span>
+                <span style="font-weight: 600;">22 July, 2024 at 11:35 PM</span>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 20px; background: #EBF3FA; border-radius: 20px;">
+                 <p style="font-weight: 600; font-size: 14px; margin-bottom: 5px;">Need help? ✉️</p>
+                 <p style="font-size: 12px; color: var(--paypal-blue); font-weight: 700;">Download Invoice</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

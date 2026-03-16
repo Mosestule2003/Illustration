@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Premium Unit Node</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .unit-hero {
+            width: 100%;
+            height: 320px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .unit-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+
+        .back-blur {
+            position: absolute;
+            top: var(--s-12);
+            left: var(--s-6);
+            width: 44px;
+            height: 44px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: var(--r-md);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-panel {
+            padding: var(--s-8) var(--s-6);
+            background: var(--white);
+            border-radius: var(--r-2xl) var(--r-2xl) 0 0;
+            margin-top: -32px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .status-badge-elite {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            background: rgba(52, 199, 89, 0.1);
+            color: var(--brand-success);
+            border-radius: var(--r-full);
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: var(--s-4);
+        }
+
+        .property-history {
+            padding: var(--s-6);
+            background: var(--gray-25);
+            flex: 1;
+        }
+
+        .history-card {
+            padding: var(--s-5);
+            background: var(--white);
+            border-radius: var(--r-xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--s-3);
+            border: 1px solid var(--gray-50);
+            box-shadow: var(--shadow-sm);
+        }
+    </style>
+</head>
+<body style="background: var(--gray-25);">
+    <div class="iphone-14">
+        <div class="unit-hero">
+            <div class="status-bar" style="position: absolute; color: white; z-index: 10;">
+                <span>9:41</span>
+                <div class="signal-group">
+                    <span>📶</span>
+                    <span>🔋</span>
+                </div>
+            </div>
+            <a href="panel_A_1_task_dashboard.html" class="back-blur">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </a>
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800">
+        </div>
+
+        <div class="info-panel animate-fade">
+            <div class="status-badge-elite">
+                <span style="width: 6px; height: 6px; background: currentColor; border-radius: 50%;"></span>
+                Live Audit Ready
+            </div>
+            <h1 style="font-size: 32px;">Modern Loft 4B</h1>
+            <p style="font-size: 15px; color: var(--gray-500); margin-top: 4px;">1248 Oak St, Vancouver • 840 sqft</p>
+        </div>
+
+        <div class="property-history no-scrollbar overflow-y">
+            <h5 style="margin: 0 0 var(--s-4) var(--s-2); color: var(--gray-400); font-size: 11px; letter-spacing: 0.05em;">PROPERTY HISTORY</h5>
+            
+            <div class="history-card animate-fade" style="animation-delay: 0.1s;">
+                <div class="stack-v">
+                    <h4 style="font-size: 16px;">Past Audit</h4>
+                    <p style="font-size: 13px; color: var(--gray-500);">Oct 12, 2023 • Verified</p>
+                </div>
+                <div class="status-badge-elite" style="margin-bottom: 0;">Verified</div>
+            </div>
+
+            <div class="history-card animate-fade" style="animation-delay: 0.2s;">
+                <div class="stack-v">
+                    <h4 style="font-size: 16px;">Baseline State</h4>
+                    <p style="font-size: 13px; color: var(--gray-500);">Spatial Mesh Verified</p>
+                </div>
+                <div class="status-badge-elite" style="background: var(--gray-50); color: var(--gray-600); margin-bottom: 0;">Active</div>
+            </div>
+
+            <div style="height: 40px;"></div>
+        </div>
+
+        <div class="p-container" style="padding-bottom: var(--s-12); padding-top: var(--s-4); background: var(--gray-25);">
+            <div class="stack-v gap-3">
+                <a href="panel_A_7_loading_audit.html" class="btn btn-black">Launch AR Viewport</a>
+                <a href="#" class="btn btn-outline" style="background: white;">View Evidence Log</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Premium Settings</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .settings-canvas {
+            flex: 1;
+            overflow-y: auto;
+            background: var(--gray-25);
+            padding-bottom: var(--s-10);
+        }
+
+        .section-header {
+            padding: var(--s-8) var(--s-6) var(--s-2);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .settings-group {
+            background: var(--white);
+            border-top: 1px solid var(--gray-50);
+            border-bottom: 1px solid var(--gray-50);
+            margin-top: var(--s-2);
+        }
+
+        .setting-row {
+            padding: var(--s-4) var(--s-6);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--gray-50);
+            transition: var(--trans);
+        }
+
+        .setting-row:last-child { border-bottom: none; }
+        .setting-row:active { background: var(--gray-25); }
+
+        .setting-info h4 { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+        .setting-info p { font-size: 13px; color: var(--gray-400); }
+
+        .ios-toggle {
+            width: 51px;
+            height: 31px;
+            background: var(--gray-100);
+            border-radius: var(--r-full);
+            position: relative;
+            cursor: pointer;
+            transition: var(--trans);
+        }
+
+        .ios-toggle.active { background: var(--brand-success); }
+
+        .ios-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 27px;
+            height: 27px;
+            background: var(--white);
+            border-radius: 50%;
+            transition: var(--trans);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .ios-toggle.active::after { left: 22px; }
+    </style>
+</head>
+<body style="background: var(--gray-25);">
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="signal-group">
+                <span>📶</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <header style="padding: var(--s-6); background: var(--white); border-bottom: 1px solid var(--gray-50);">
+            <div class="stack-h" style="align-items: center; gap: var(--s-4);">
+                <a href="javascript:history.back()" style="text-decoration: none; color: var(--black); font-size: 24px;">←</a>
+                <h1 style="font-size: 24px;">Settings</h1>
+            </div>
+        </header>
+
+        <div class="settings-canvas no-scrollbar">
+            <div class="section-header">Field Operations</div>
+            <div class="settings-group">
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <h4>High-Res Evidence</h4>
+                        <p>Capture photos in 4K resolution</p>
+                    </div>
+                    <div class="ios-toggle active"></div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <h4>Spatial Snap Logic</h4>
+                        <p>Auto-align to property boundaries</p>
+                    </div>
+                    <div class="ios-toggle active"></div>
+                </div>
+            </div>
+
+            <div class="section-header">Connectivity</div>
+            <div class="settings-group">
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <h4>Offline Sync</h4>
+                        <p>Buffer data in weak signal zones</p>
+                    </div>
+                    <div class="ios-toggle"></div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <h4>Cellular Data</h4>
+                        <p>Use LTE for real-time manager sync</p>
+                    </div>
+                    <div class="ios-toggle active"></div>
+                </div>
+            </div>
+
+            <div class="section-header">Security</div>
+            <div class="settings-group">
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <h4>Biometric Access</h4>
+                        <p>FaceID required for audit logs</p>
+                    </div>
+                    <div class="ios-toggle active"></div>
+                </div>
+            </div>
+
+            <div style="padding: var(--s-10) var(--s-6);">
+                <a href="panel_1_1_welcome.html" class="btn btn-outline" style="color: var(--brand-danger); border-color: rgba(255, 59, 48, 0.2);">Sign Out</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

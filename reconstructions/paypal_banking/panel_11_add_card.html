@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPal - Add Card</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .card-preview {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #181A20 0%, #2D313A 100%);
+            border-radius: 20px;
+            padding: 24px;
+            color: white;
+            position: relative;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .chip { width: 45px; height: 35px; background: #DDAD35; border-radius: 6px; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+        
+        <div style="padding: 20px 24px; display: flex; align-items: center; gap: 15px;">
+            <div style="font-size: 24px; cursor: pointer;">←</div>
+            <h2 style="font-size: 18px; font-weight: 800; flex: 1; text-align: center; margin-right: 40px;">My card</h2>
+        </div>
+
+        <div class="content">
+            <div class="card-preview">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <p style="font-weight: 700; font-size: 13px;">Mastercard</p>
+                    <div style="display: flex;">
+                        <div style="width: 24px; height: 24px; background: #EB001B; border-radius: 50%; opacity: 0.8;"></div>
+                        <div style="width: 24px; height: 24px; background: #F79E1B; border-radius: 50%; opacity: 0.8; margin-left: -12px;"></div>
+                    </div>
+                </div>
+                <div class="chip"></div>
+                <p style="font-size: 18px; letter-spacing: 2px; font-weight: 500;">5412 8745 5542 2364</p>
+                <div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 12px; opacity: 0.8;">
+                    <span>MICHAEL JAMES</span>
+                    <span>24/25</span>
+                </div>
+            </div>
+
+            <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 20px;">Add New Card</h3>
+            <input type="text" class="input-field" placeholder="Card number">
+            
+            <div style="display: flex; gap: 15px;">
+                <input type="text" class="input-field" placeholder="MM/YY">
+                <input type="text" class="input-field" placeholder="CVC">
+            </div>
+
+            <button class="btn btn-primary" style="margin-top: 20px;">Add Card</button>
+        </div>
+    </div>
+</body>
+</html>

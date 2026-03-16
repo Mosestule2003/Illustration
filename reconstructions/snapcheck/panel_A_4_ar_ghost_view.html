@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Premium AR Node</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .viewport {
+            position: absolute;
+            inset: 0;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .live-feed {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=1000') center/cover;
+            z-index: 1;
+        }
+
+        .ghost-mesh {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=1000') center/cover;
+            opacity: 0.5;
+            z-index: 2;
+            mix-blend-mode: screen;
+        }
+
+        .hud-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            padding: var(--s-12) var(--s-6) var(--s-10);
+            pointer-events: none;
+        }
+
+        .glass-btn {
+            height: 48px;
+            padding: 0 var(--s-5);
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: var(--r-full);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: var(--s-2);
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            pointer-events: auto;
+            transition: var(--trans);
+        }
+
+        .glass-btn:active { transform: scale(0.95); background: rgba(0, 0, 0, 0.9); }
+
+        .control-dock {
+            margin-top: auto;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(20px);
+            padding: var(--s-6);
+            border-radius: var(--r-2xl);
+            border: 1.5px solid rgba(185, 255, 102, 0.3);
+            pointer-events: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .intensity-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            height: 12px;
+            border-radius: var(--r-full);
+            margin: var(--s-4) 0;
+            outline: none;
+        }
+
+        .intensity-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 38px;
+            height: 38px;
+            background: var(--brand-accent);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(185, 255, 102, 0.5);
+            border: 4px solid var(--black);
+        }
+
+        .mesh-label {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-400);
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar" style="color: white; z-index: 100;">
+            <span>9:41</span>
+            <div class="signal-group">
+                <span>📶</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <div class="viewport">
+            <div class="live-feed"></div>
+            <div class="ghost-mesh" id="ghostMesh"></div>
+            
+            <div class="hud-overlay">
+                <div class="stack-h" style="justify-content: space-between;">
+                    <a href="panel_A_3_ar_alignment.html" class="glass-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        Align
+                    </a>
+                    <a href="panel_A_5_discrepancy_flagging.html" class="glass-btn" style="color: var(--brand-danger);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg>
+                        Flag Room
+                    </a>
+                </div>
+
+                <div class="control-dock animate-fade">
+                    <div class="stack-h" style="justify-content: space-between; margin-bottom: var(--s-1);">
+                        <span class="mesh-label">LIVE SENSOR</span>
+                        <span class="mesh-label" style="color: var(--brand-accent);">BASELINE DATA</span>
+                    </div>
+                    <input type="range" class="intensity-slider" min="0" max="100" value="50" oninput="document.getElementById('ghostMesh').style.opacity = this.value / 100">
+                    <div style="text-align: center; margin-top: var(--s-3);">
+                        <p style="font-size: 13px; font-weight: 700; color: white;">Spatial Transparency Control</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

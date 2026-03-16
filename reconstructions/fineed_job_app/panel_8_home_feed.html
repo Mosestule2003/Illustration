@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fineed - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .home-header { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; }
+        
+        .recommend-scroll { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px; }
+        .recommend-card { min-width: 250px; background: white; padding: 24px; border-radius: 28px; box-shadow: var(--Shadow); border: 1px solid var(--border); }
+        
+        .recent-item { display: flex; gap: 16px; margin-bottom: 20px; align-items: center; }
+        .recent-icon { width: 48px; height: 48px; background: var(--bg-secondary); border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 20px; color: var(--primary-light); }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="content">
+            <div class="home-header">
+                <div>
+                    <p style="font-size: 14px; color: var(--text-muted); font-weight: 600;">Welcome back,</p>
+                    <h2 style="font-size: 22px; font-weight: 800;">John Henry 👋</h2>
+                </div>
+                <img src="https://i.pravatar.cc/100?u=12" style="width: 44px; height: 44px; border-radius: 50%;">
+            </div>
+
+            <div style="position: relative; margin-bottom: 30px;">
+                <input type="text" class="input-field" placeholder="Search for jobs" style="padding-left: 50px; background: white;">
+                <span style="position: absolute; left: 18px; top: 18px; color: var(--text-muted);">🔍</span>
+                <span style="position: absolute; right: 18px; top: 18px; color: var(--dark);">⚙️</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                <h4 style="font-size: 18px; font-weight: 800;">Recommended</h4>
+                <span style="color: var(--text-muted); font-size: 14px; font-weight: 600;">See All</span>
+            </div>
+
+            <div class="recommend-scroll">
+                <div class="recommend-card">
+                    <div style="width: 44px; height: 44px; background: #E9F0FD; border-radius: 12px; margin-bottom: 16px; display: flex; justify-content: center; align-items: center;">🎨</div>
+                    <h5 style="font-size: 16px; font-weight: 800;">Accounting Expert</h5>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Google • Full-time</p>
+                    <p style="font-weight: 800; font-size: 15px;">$50 - $75<small>/Mo</small></p>
+                </div>
+                <div class="recommend-card">
+                    <div style="width: 44px; height: 44px; background: #FDE9ED; border-radius: 12px; margin-bottom: 16px; display: flex; justify-content: center; align-items: center;">📱</div>
+                    <h5 style="font-size: 16px; font-weight: 800;">Product Designer</h5>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Apple • Full-time</p>
+                    <p style="font-weight: 800; font-size: 15px;">$80 - $95<small>/Mo</small></p>
+                </div>
+            </div>
+
+            <h4 style="font-size: 18px; font-weight: 800; margin-top: 20px; margin-bottom: 15px;">Recently Post</h4>
+            <div class="recent-item">
+                <div class="recent-icon">🎨</div>
+                <div style="flex: 1;">
+                    <h5 style="font-size: 15px; font-weight: 800;">Mid-level UX Designer</h5>
+                    <p style="font-size: 12px; color: var(--text-muted);">Nike • Amsterdam, NL</p>
+                </div>
+                <div style="font-size: 18px; color: var(--text-muted);">↗</div>
+            </div>
+            <div class="recent-item">
+                <div class="recent-icon" style="background: #E8F5E9;">💻</div>
+                <div style="flex: 1;">
+                    <h5 style="font-size: 15px; font-weight: 800;">Frontend Developer</h5>
+                    <p style="font-size: 12px; color: var(--text-muted);">Spotify • Remote</p>
+                </div>
+                <div style="font-size: 18px; color: var(--text-muted);">↗</div>
+            </div>
+        </div>
+
+        <div class="nav-bar">
+            <div class="icon active" style="color: var(--dark);">🏠</div>
+            <div class="icon">🔍</div>
+            <div class="icon">💬</div>
+            <div class="icon">👤</div>
+        </div>
+    </div>
+</body>
+</html>

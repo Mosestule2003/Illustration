@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Reconstruction Suite - Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0A0F1E;
+            --card-bg: #141C32;
+            --text-primary: #FFFFFF;
+            --text-secondary: #94A3B8;
+            --accent: #38BDF8;
+            --hommie: #246BFD;
+            --paypal: #003087;
+            --skillup: #3D5CFF;
+            --griya: #1A2D5C;
+            --package: #1A1A1A;
+            --snapcheck: #B9FF66;
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff 0%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card-banner {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+        }
+
+        .card-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 100%);
+        }
+
+        .card-content {
+            padding: 24px;
+            flex: 1;
+        }
+
+        .card-content h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .card-content p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .panel-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .panel-link {
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s ease;
+        }
+
+        .panel-link:hover {
+            background: rgba(255,255,255,0.08);
+            color: var(--accent);
+        }
+
+        .panel-link span {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        /* Color Variants */
+        .tag-hommie { background: var(--hommie); color: #fff; }
+        .tag-paypal { background: var(--paypal); color: #fff; }
+        .tag-skillup { background: var(--skillup); color: #fff; }
+        .tag-griya { background: var(--griya); color: #fff; }
+        .tag-fineed { background: var(--fineed); color: #000; }
+        .tag-package { background: #333; color: #fff; }
+
+        .banner-hommie { background: linear-gradient(135deg, #246BFD 0%, #1e4bb3 100%); }
+        .banner-paypal { background: linear-gradient(135deg, #003087 0%, #0070e0 100%); }
+        .banner-skillup { background: linear-gradient(135deg, #3D5CFF 0%, #2a41b3 100%); }
+        .banner-griya { background: linear-gradient(135deg, #1A2D5C 0%, #101c38 100%); }
+        .banner-fineed { background: linear-gradient(135deg, #D1FF41 0%, #a8cc34 100%); }
+        .banner-package { background: linear-gradient(135deg, #1A1A1A 0%, #333 100%); }
+        .banner-snapcheck { background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%); border-bottom: 2px solid var(--snapcheck); }
+        .tag-snapcheck { background: var(--snapcheck); color: #000; }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mobile UI Suite</h1>
+            <p>Premium High-Fidelity App Reconstructions</p>
+        </header>
+
+        <div class="grid">
+            
+
+            <!-- PayPal Banking -->
+            <div class="project-card">
+                <div class="card-banner banner-paypal">💳</div>
+                <div class="card-content">
+                    <div class="tag tag-paypal">PAYPAL</div>
+                    <h2>Banking app</h2>
+                    <p>Secure financial interface with Master Card renders and Inter typography.</p>
+                    <div class="panel-list">
+                        <a href="paypal_banking/panel_1_onboarding.html" class="panel-link">Onboarding 1 <span>Panel 1</span></a>
+                        <a href="paypal_banking/panel_2_onboarding.html" class="panel-link">Onboarding 2 <span>Panel 2</span></a>
+                        <a href="paypal_banking/panel_3_onboarding.html" class="panel-link">Onboarding 3 <span>Panel 3</span></a>
+                        <a href="paypal_banking/panel_4_signin.html" class="panel-link">Sign In <span>Panel 4</span></a>
+                        <a href="paypal_banking/panel_5_onboarding.html" class="panel-link">Onboarding 4 <span>Panel 5</span></a>
+                        <a href="paypal_banking/panel_6_onboarding.html" class="panel-link">Onboarding 5 <span>Panel 6</span></a>
+                        <a href="paypal_banking/panel_7_otp_verify.html" class="panel-link">OTP Verify <span>Panel 7</span></a>
+                        <a href="paypal_banking/panel_8_signin_alt.html" class="panel-link">Sign In Alt <span>Panel 8</span></a>
+                        <a href="paypal_banking/panel_9_phone_registration.html" class="panel-link">Registration <span>Panel 9</span></a>
+                        <a href="paypal_banking/panel_10_dashboard.html" class="panel-link">Dashboard <span>Panel 10</span></a>
+                        <a href="paypal_banking/panel_11_add_card.html" class="panel-link">Add Card <span>Panel 11</span></a>
+                        <a href="paypal_banking/panel_12_bank_accounts.html" class="panel-link">Accounts <span>Panel 12</span></a>
+                        <a href="paypal_banking/panel_13_transfer.html" class="panel-link">Transfer <span>Panel 13</span></a>
+                        <a href="paypal_banking/panel_14_send_money.html" class="panel-link">Send Money <span>Panel 14</span></a>
+                        <a href="paypal_banking/panel_15_paid_success.html" class="panel-link">Paid Success <span>Panel 15</span></a>
+                        <a href="paypal_banking/panel_16_transferred_success.html" class="panel-link">Transferred <span>Panel 16</span></a>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Fineed Job App -->
+            <div class="project-card">
+                <div class="card-banner banner-fineed">🚀</div>
+                <div class="card-content">
+                    <div class="tag tag-fineed">FINEED</div>
+                    <h2>Job Finder</h2>
+                    <p>High-energy startup aesthetic with Lime Green primary and Plus Jakarta Sans.</p>
+                    <div class="panel-list">
+                        <a href="fineed_job_app/panel_1_splash.html" class="panel-link">Splash Screen <span>Panel 1</span></a>
+                        <a href="fineed_job_app/panel_2_onboarding.html" class="panel-link">Onboarding 1 <span>Panel 2</span></a>
+                        <a href="fineed_job_app/panel_3_onboarding.html" class="panel-link">Onboarding 2 <span>Panel 3</span></a>
+                        <a href="fineed_job_app/panel_7_login.html" class="panel-link">Login <span>Panel 7</span></a>
+                        <a href="fineed_job_app/panel_8_home_feed.html" class="panel-link">Job Feed <span>Panel 8</span></a>
+                        <a href="fineed_job_app/panel_11_profile.html" class="panel-link">User Profile <span>Panel 11</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Snapcheck Spatial Intelligence (Elite Redesign) -->
+            <div class="project-card">
+                <div class="card-banner banner-snapcheck">🔍</div>
+                <div class="card-content">
+                    <div class="tag tag-snapcheck">SNAPCHECK</div>
+                    <h2>Spatial Intelligence</h2>
+                    <p>Logistical evidence protection using AR Hud comparison and verifiability. Redesigned to Elite Product Standards.</p>
+                    <div class="panel-list">
+                        <a href="snapcheck/panel_1_0_onboarding_1.html" class="panel-link">Onboarding 1 <span>Property Protection</span></a>
+                        <a href="snapcheck/panel_1_0_onboarding_2.html" class="panel-link">Onboarding 2 <span>AR Precision</span></a>
+                        <a href="snapcheck/panel_1_0_onboarding_3.html" class="panel-link">Onboarding 3 <span>Recovery Logic</span></a>
+                        <a href="snapcheck/panel_1_0_onboarding_4.html" class="panel-link">Onboarding 4 <span>Logistics Hub</span></a>
+                        <a href="snapcheck/panel_1_1_welcome.html" class="panel-link">Welcome Gateway <span>Tier 1</span></a>
+                        <a href="snapcheck/panel_1_2_login.html" class="panel-link">Login Suite <span>Auth</span></a>
+                        <a href="snapcheck/panel_1_2_signup.html" class="panel-link">Account Creation <span>Auth</span></a>
+                        <a href="snapcheck/panel_1_2_forgot_password.html" class="panel-link">Recovery Flow <span>Auth</span></a>
+                        <a href="snapcheck/panel_1_3_role_selection.html" class="panel-link">Role Selection <span>Elite Route</span></a>
+                        <a href="snapcheck/panel_1_6_chat_list.html" class="panel-link">Messaging Hub <span>Social</span></a>
+                        <a href="snapcheck/panel_1_7_chat_view.html" class="panel-link">Direct Message <span>Social</span></a>
+                        <a href="snapcheck/panel_A_1_task_dashboard.html" class="panel-link">Inspector Dash <span>Professional</span></a>
+                        <a href="snapcheck/panel_A_2_unit_detail.html" class="panel-link">Unit Detail <span>Audit Flow</span></a>
+                        <a href="snapcheck/panel_A_3_ar_alignment.html" class="panel-link">AR Viewport <span>Precision HUD</span></a>
+                        <a href="snapcheck/panel_A_4_ar_ghost_view.html" class="panel-link">AR Ghost View <span>Contrast HUD</span></a>
+                        <a href="snapcheck/panel_A_5_discrepancy_flagging.html" class="panel-link">AR Pinning <span>Evidence HUD</span></a>
+                        <a href="snapcheck/panel_A_6_inspection_summary.html" class="panel-link">Audit Summary <span>Reporting</span></a>
+                        <a href="snapcheck/panel_B_1_manager_dashboard.html" class="panel-link">Insight Hub <span>Manager Admin</span></a>
+                        <a href="snapcheck/panel_B_2_review_center.html" class="panel-link">Review Center <span>Management</span></a>
+                        <a href="snapcheck/panel_B_3_ghost_comparison.html" class="panel-link">Review Contrast <span>Management</span></a>
+                        <a href="snapcheck/panel_B_4_discrepancy_management.html" class="panel-link">Resolution Hub <span>Management</span></a>
+                        <a href="snapcheck/panel_B_5_escalation_hub.html" class="panel-link">Escalation Hub <span>Recovery</span></a>
+                        <a href="snapcheck/panel_B_6_crew_assignment.html" class="panel-link">Dispatch Team <span>Logistics</span></a>
+                        <a href="snapcheck/panel_B_7_escalation_history.html" class="panel-link">Claim History <span>Recovery</span></a>
+                        <a href="snapcheck/panel_B_8_task_assignment.html" class="panel-link">Dispatch Audit <span>Manager</span></a>
+                        <a href="snapcheck/panel_B_9_pending_approval.html" class="panel-link">Live Pipeline <span>Operations</span></a>
+                        <a href="snapcheck/panel_B_10_escalation_status.html" class="panel-link">Escalation Status <span>Recovery</span></a>
+                        <a href="snapcheck/panel_C_1_owner_dashboard.html" class="panel-link">Owner Portal <span>ROI Focus</span></a>
+                        <a href="snapcheck/panel_C_2_portfolio_health.html" class="panel-link">Portfolio Health <span>Analytics</span></a>
+                        <a href="snapcheck/panel_C_3_asset_lifecycle.html" class="panel-link">Asset Lifecycle <span>ROI Detail</span></a>
+                        <a href="snapcheck/panel_C_4_recovery_roi.html" class="panel-link">Recovery ROI <span>Financials</span></a>
+                        <a href="snapcheck/panel_C_5_performance_node.html" class="panel-link">Ops Insights <span>Analytics</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Recovery ROI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .p-canvas-spacious {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--s-12) var(--s-8) var(--s-10);
+        }
+
+        .metric-canvas-elite {
+            padding: var(--s-8);
+            background: var(--gray-25);
+            border: 1px solid var(--gray-50);
+            border-radius: var(--r-2xl);
+            margin-bottom: var(--s-10);
+        }
+
+        .chart-row-spacious {
+            display: flex;
+            align-items: flex-end;
+            gap: var(--s-4);
+            height: 160px;
+            padding: var(--s-4) 0;
+            margin-bottom: var(--s-10);
+        }
+
+        .chart-bar-elite {
+            flex: 1;
+            background: var(--brand-success);
+            border-radius: var(--r-full);
+            min-height: 20px;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .chart-bar-elite::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -24px;
+            width: 100%;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--gray-400);
+        }
+
+        .meta-pill-spacious {
+            padding: var(--s-6) var(--s-8);
+            background: var(--white);
+            border: 1px solid var(--gray-50);
+            border-radius: var(--r-2xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--s-4);
+            box-shadow: var(--shadow-subtle);
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="p-canvas-spacious">
+            <div style="display: flex; align-items: center; gap: var(--s-6); margin-bottom: var(--s-10);">
+                <a href="panel_C_1_owner_dashboard.html" style="text-decoration: none; font-size: 32px; color: var(--black);">←</a>
+                <h1 style="font-size: 36px; line-height: 1.1;">Recovery<br>Performance</h1>
+            </div>
+
+            <div class="metric-canvas-elite">
+                <p class="input-label" style="font-size: 10px; letter-spacing: 0.12em; margin-bottom: var(--s-4);">TOTAL PROTECTED VALUE</p>
+                <h2 style="font-size: 40px; font-weight: 800; letter-spacing: -0.03em;">$18,420.50</h2>
+                <div style="margin-top: var(--s-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6);">
+                    <div>
+                        <p style="font-size: 11px; font-weight: 800; color: var(--gray-400);">SUBSCRIPTION COST</p>
+                        <p style="font-size: 18px; font-weight: 800;">$1,200.00</p>
+                    </div>
+                    <div>
+                        <p style="font-size: 11px; font-weight: 800; color: var(--brand-success);">NET PROFIT PROTECTED</p>
+                        <p style="font-size: 18px; font-weight: 800; color: var(--brand-success);">$17,220.50</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-row-spacious">
+                <div class="chart-bar-elite" style="height: 40%;" data-label="JAN"></div>
+                <div class="chart-bar-elite" style="height: 60%;" data-label="FEB"></div>
+                <div class="chart-bar-elite" style="height: 90%;" data-label="MAR"></div>
+                <div class="chart-bar-elite" style="height: 50%;" data-label="APR"></div>
+                <div class="chart-bar-elite" style="height: 70%;" data-label="MAY"></div>
+            </div>
+
+            <div class="stack-v">
+                <p class="input-label" style="font-size: 10px; letter-spacing: 0.12em; margin-bottom: var(--s-6); padding-left: var(--s-2);">PERFORMANCE AUDIT NODES</p>
+                <div class="meta-pill-spacious">
+                    <span style="font-size: 15px; font-weight: 700;">Average Claim Value</span>
+                    <span style="font-size: 17px; font-weight: 800;">$385.00</span>
+                </div>
+                <div class="meta-pill-spacious">
+                    <span style="font-size: 15px; font-weight: 700;">Platform Win Rate</span>
+                    <span style="font-size: 17px; font-weight: 800; color: var(--brand-success);">94.2%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Premium Roles</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .role-canvas {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: var(--s-16) var(--s-8) 0;
+            text-align: center;
+        }
+
+        .illustration-box {
+            height: 260px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: var(--s-10);
+        }
+
+        .role-btn {
+            height: 72px;
+            background: var(--white);
+            border-radius: var(--r-xl);
+            display: flex;
+            align-items: center;
+            padding: 0 var(--s-6);
+            gap: var(--s-4);
+            text-decoration: none;
+            color: var(--black);
+            border: 1px solid var(--gray-100);
+            box-shadow: var(--shadow-sm);
+            transition: var(--trans);
+            margin-bottom: var(--s-3);
+        }
+
+        .role-btn:active { transform: scale(0.98); background: var(--gray-50); box-shadow: none; }
+
+        .role-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gray-50);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .role-info { text-align: left; flex: 1; }
+        .role-info h4 { font-size: 16px; margin-bottom: 2px; }
+        .role-info p { font-size: 11px; font-weight: 600; color: var(--gray-400); text-transform: uppercase; }
+    </style>
+</head>
+<body style="background: var(--gray-25);">
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="signal-group">
+                <span>📶</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <div class="role-canvas animate-fade">
+            <div class="illustration-box">
+                <svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="120" cy="120" r="100" fill="white" stroke="var(--gray-50)" stroke-width="2"/>
+                    <rect x="80" y="70" width="80" height="100" rx="12" fill="var(--gray-50)"/>
+                    <circle cx="120" cy="100" r="25" fill="var(--brand-accent)" stroke="var(--black)" stroke-width="1.5"/>
+                    <rect x="95" y="140" width="50" height="4" rx="2" fill="var(--gray-200)"/>
+                    <rect x="95" y="150" width="30" height="4" rx="2" fill="var(--gray-200)"/>
+                </svg>
+            </div>
+
+            <div style="margin-bottom: var(--s-10);">
+                <h1>Select Expertise.</h1>
+                <p>Choose your professional workspace.</p>
+            </div>
+
+            <div class="stack-v">
+                <a href="panel_A_1_task_dashboard.html" class="role-btn">
+                    <div class="role-icon">📱</div>
+                    <div class="role-info">
+                        <h4>Inspector</h4>
+                        <p>Field Operations & Audits</p>
+                    </div>
+                    <span style="color: var(--gray-300);">→</span>
+                </a>
+
+                <a href="panel_B_1_manager_dashboard.html" class="role-btn">
+                    <div class="role-icon">💻</div>
+                    <div class="role-info">
+                        <h4>Manager</h4>
+                        <p>Portfolio & Team Logic</p>
+                    </div>
+                    <span style="color: var(--gray-300);">→</span>
+                </a>
+
+                <a href="panel_C_1_owner_dashboard.html" class="role-btn">
+                    <div class="role-icon">🏛️</div>
+                    <div class="role-info">
+                        <h4>Owner</h4>
+                        <p>ROI & Asset Lifecycle</p>
+                    </div>
+                    <span style="color: var(--gray-300);">→</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="p-container" style="padding-bottom: var(--s-10); text-align: center;">
+            <p style="font-size: 13px; color: var(--gray-400);">Switch roles anytime from settings</p>
+        </div>
+    </div>
+</body>
+</html>

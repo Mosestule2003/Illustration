@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPal - Onboarding 1</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .illustration-area {
+            height: 40%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 40px;
+        }
+
+        .text-area {
+            flex: 1;
+            text-align: center;
+            padding: 40px 24px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 60px;
+        }
+
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #E5E7E9; }
+        .dot.active { width: 24px; border-radius: 4px; background: var(--primary); }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+        
+        <div style="padding: 20px; text-align: center;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" style="height: 28px;">
+        </div>
+
+        <div class="illustration-area">
+            <img src="https://img.freepik.com/free-vector/bill-payment-concept-illustration_114360-1419.jpg" style="width: 280px;">
+        </div>
+
+        <div class="text-area">
+            <h2 class="title">The safer, easier<br>way to pay</h2>
+            <p class="desc">Up to 10 days of buyer protection no need to top up your wallet free return shipping and faster</p>
+            
+            <div class="progress-dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            <button class="btn btn-primary" style="margin-bottom: 20px;">Next</button>
+            <p style="font-weight: 700; font-size: 14px; cursor: pointer;">Skip</p>
+        </div>
+    </div>
+</body>
+</html>

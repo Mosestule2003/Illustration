@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Premium Messages</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .chat-canvas {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--s-6);
+            background: var(--gray-25);
+        }
+
+        .chat-item {
+            background: var(--white);
+            padding: var(--s-4);
+            border-radius: var(--r-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--s-4);
+            margin-bottom: var(--s-3);
+            text-decoration: none;
+            color: var(--black);
+            border: 1px solid var(--gray-50);
+            box-shadow: var(--shadow-sm);
+            transition: var(--trans);
+        }
+
+        .chat-item:active { transform: scale(0.98); background: var(--gray-50); }
+
+        .avatar-elite {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            background: var(--gray-50);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .online-ring {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 14px;
+            height: 14px;
+            background: var(--brand-success);
+            border: 3px solid var(--white);
+            border-radius: 50%;
+        }
+
+        .unread-indicator {
+            width: 22px;
+            height: 22px;
+            background: var(--brand-secondary);
+            color: var(--white);
+            font-size: 10px;
+            font-weight: 800;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body style="background: var(--gray-25);">
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="signal-group">
+                <span>📶</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <header style="padding: var(--s-6); background: var(--white);">
+            <div class="stack-h" style="justify-content: space-between; align-items: flex-end;">
+                <div class="stack-v">
+                    <h5 style="color: var(--brand-secondary); font-size: 11px;">INTERNAL COMMS</h5>
+                    <h1 style="font-size: 32px;">Messages</h1>
+                </div>
+                <button style="width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--gray-100); background: var(--white); display: flex; justify-content: center; align-items: center;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="chat-canvas no-scrollbar">
+            <a href="panel_1_7_chat_view.html" class="chat-item animate-fade">
+                <div class="avatar-elite" style="background: rgba(185, 255, 102, 0.2); color: var(--black);">
+                    SJ
+                    <div class="online-ring"></div>
+                </div>
+                <div class="flex-1">
+                    <div class="stack-h" style="justify-content: space-between; margin-bottom: 2px;">
+                        <h4 style="font-size: 16px;">Sarah Jenkins</h4>
+                        <span style="font-size: 11px; color: var(--gray-400); font-weight: 600;">9:41 AM</span>
+                    </div>
+                    <p style="font-size: 13px; color: var(--gray-500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px;">The crack in 4B is deep. High priority flagging needed.</p>
+                </div>
+                <div class="unread-indicator">2</div>
+            </a>
+
+            <a href="#" class="chat-item animate-fade" style="animation-delay: 0.1s;">
+                <div class="avatar-elite">AM</div>
+                <div class="flex-1">
+                    <div class="stack-h" style="justify-content: space-between; margin-bottom: 2px;">
+                        <h4 style="font-size: 16px;">Abdul M.</h4>
+                        <span style="font-size: 11px; color: var(--gray-400); font-weight: 600;">8:30 AM</span>
+                    </div>
+                    <p style="font-size: 13px; color: var(--gray-500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px;">Unit 202 is clear. Syncing the report now.</p>
+                </div>
+            </a>
+
+            <a href="#" class="chat-item animate-fade" style="animation-delay: 0.2s;">
+                <div class="avatar-elite" style="background: rgba(0, 122, 255, 0.1); color: var(--brand-secondary);">EH</div>
+                <div class="flex-1">
+                    <div class="stack-h" style="justify-content: space-between; margin-bottom: 2px;">
+                        <h4 style="font-size: 16px;">Equity Hub Org</h4>
+                        <span style="font-size: 11px; color: var(--gray-400); font-weight: 600;">Yesterday</span>
+                    </div>
+                    <p style="font-size: 13px; color: var(--gray-500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px;">New safety guidelines have been posted for all crew.</p>
+                </div>
+            </a>
+            
+            <div style="height: 60px;"></div>
+        </div>
+    </div>
+</body>
+</html>
