@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Discrepancy Flagging</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .captured-viewport-elite {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=1000') center/cover;
+            z-index: 1;
+        }
+
+        .alert-pin-elite {
+            position: absolute;
+            width: 56px;
+            height: 56px;
+            background: var(--brand-danger);
+            border: 4px solid var(--white);
+            border-radius: var(--r-full);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 12px 32px rgba(224, 63, 63, 0.4);
+            z-index: 5;
+            cursor: pointer;
+            animation: pulse-pin-elite 2s infinite;
+        }
+
+        @keyframes pulse-pin-elite {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(224, 63, 63, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(224, 63, 63, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(224, 63, 63, 0); }
+        }
+
+        .alert-pin-elite::after {
+            content: '!';
+            color: var(--white);
+            font-weight: 900;
+            font-size: 26px;
+        }
+
+        .annotation-bubble-elite {
+            position: absolute;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--r-xl);
+            padding: var(--s-6) var(--s-8);
+            width: 240px;
+            z-index: 10;
+            box-shadow: var(--shadow-elevated);
+        }
+
+        .flag-hud-spacious {
+            position: absolute;
+            top: var(--s-14);
+            left: var(--s-8);
+            right: var(--s-8);
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hud-pill-chip {
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.9);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--r-full);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--black);
+            text-decoration: none;
+        }
+
+        .flag-dock-spacious {
+            position: absolute;
+            bottom: var(--s-14);
+            left: var(--s-8);
+            right: var(--s-8);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: var(--s-6);
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar" style="color: white; z-index: 10;">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="captured-viewport-elite"></div>
+
+        <div class="flag-hud-spacious">
+            <a href="inspector_ar_ghost_view.html" class="hud-pill-chip">← CANCEL</a>
+            <div class="hud-pill-chip" style="background: var(--brand-accent); border: none;">TAP TARGET AREA</div>
+        </div>
+
+        <!-- Discrepancy Pin -->
+        <div class="alert-pin-elite" style="top: 340px; left: 120px;"></div>
+        <div class="annotation-bubble-elite" style="top: 240px; left: 60px;">
+            <div style="font-size: 10px; font-weight: 800; color: var(--brand-danger); margin-bottom: 4px; letter-spacing: 0.15em;">DISCREPANCY DETECTED</div>
+            <h5 style="font-size: 18px; font-weight: 700;">Countertop Seam</h5>
+            <p style="font-size: 13px; color: var(--gray-500); line-height: 1.6; margin-top: 4px;">Structural fracture detected along the basin perimeter. Verifiable evidence captured.</p>
+        </div>
+
+        <div class="flag-dock-spacious">
+            <a href="inspector_summary.html" class="btn btn-black" style="height: 64px;">Verify & Finalize Audit ➔</a>
+            <div style="text-align: center;">
+                <span style="color: white; font-weight: 700; font-size: 15px; text-shadow: 0 4px 8px rgba(0,0,0,0.6); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <div style="width: 12px; height: 12px; background: var(--brand-danger); border-radius: 50%;"></div>
+                    LIVE VOICE ANNOTATION ACTIVE
+                </span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

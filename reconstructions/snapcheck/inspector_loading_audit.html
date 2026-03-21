@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Initializing Audit</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .loading-viewport {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--s-10);
+            text-align: center;
+            background: var(--white);
+        }
+
+        .spatial-scanner {
+            width: 120px;
+            height: 120px;
+            border-radius: var(--r-full);
+            border: 2px solid var(--gray-50);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin-bottom: var(--s-8);
+        }
+
+        .scanner-beam {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--black);
+            top: 50%;
+            animation: scanVertical 2.5s ease-in-out infinite;
+            filter: blur(1px);
+        }
+
+        @keyframes scanVertical {
+            0% { top: 10%; opacity: 0; }
+            50% { top: 50%; opacity: 1; }
+            100% { top: 90%; opacity: 0; }
+        }
+
+        .scanning-ring {
+            position: absolute;
+            inset: -4px;
+            border: 2px solid var(--gray-100);
+            border-radius: var(--r-full);
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        .status-dot-pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--black);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            animation: opacityPulse 1s infinite alternate;
+        }
+
+        @keyframes opacityPulse { from { opacity: 0.4; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="loading-viewport">
+            <div class="spatial-scanner">
+                <div class="scanning-ring"></div>
+                <div class="scanner-beam"></div>
+                <span style="font-size: 40px;">📷</span>
+            </div>
+
+            <div class="stack-v gap-2">
+                <h2 style="font-size: 24px; font-weight: 800;">Initializing Spatial Scan</h2>
+                <p style="font-size: 14px; color: var(--gray-500); max-width: 240px; margin: 0 auto;">Calibration sensors are aligning with the unit's baseline interior benchmark...</p>
+            </div>
+
+            <div style="margin-top: var(--s-10);">
+                <span class="status-dot-pulse"></span>
+                <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;">Analyzing Environment</span>
+            </div>
+        </div>
+
+        <div class="p-container" style="padding-bottom: var(--s-12); text-align: center;">
+            <p style="font-size: 11px; color: var(--gray-200);">Secure Connection: TLS 1.3 Active</p>
+        </div>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            window.location.href = 'inspector_ar_alignment.html';
+        }, 2800);
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - ROI Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .roi-hero-spacious {
+            padding: var(--s-12) var(--s-8);
+            background: var(--gray-25);
+            border-bottom: 1px solid var(--gray-100);
+            margin-bottom: var(--s-10);
+        }
+
+        .metric-grid-spacious {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--s-8);
+            margin-bottom: var(--s-12);
+        }
+
+        .chart-container-spacious {
+            height: 240px;
+            display: flex;
+            align-items: flex-end;
+            gap: var(--s-6);
+            padding: var(--s-10);
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--r-2xl);
+            margin-bottom: var(--s-12);
+        }
+
+        .bar-elite {
+            flex: 1;
+            background: var(--gray-50);
+            border-radius: var(--r-md);
+            position: relative;
+            transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bar-elite.active { background: var(--black); }
+
+        .label-v {
+            position: absolute;
+            bottom: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--gray-400);
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="roi-hero-spacious">
+            <div style="display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-10);">
+                <a href="owner_portfolio_health.html" style="text-decoration: none; font-size: 28px; color: var(--black);">←</a>
+                <h1 style="font-size: 32px;">Financials</h1>
+            </div>
+            
+            <p class="input-label" style="margin-bottom: var(--s-2);">Total Recovery Value</p>
+            <h2 style="font-size: 48px; font-weight: 800; color: var(--black);">$12,450.00</h2>
+            <p style="font-size: 14px; color: var(--brand-success); font-weight: 700;">↑ 12.4% vs last quarter</p>
+        </div>
+
+        <div class="p-container">
+            <div class="metric-grid-spacious">
+                <div class="stack-v">
+                    <p class="input-label" style="font-size: 10px;">Avg. Claim</p>
+                    <h4 style="font-size: 22px; font-weight: 800;">$842.00</h4>
+                </div>
+                <div class="stack-v">
+                    <p class="input-label" style="font-size: 10px;">Audit Yield</p>
+                    <h4 style="font-size: 22px; font-weight: 800;">94.2%</h4>
+                </div>
+            </div>
+
+            <p class="input-label" style="margin-bottom: var(--s-6);">Recovery Trend (Last 5 Months)</p>
+            <div class="chart-container-spacious">
+                <div class="bar-elite" style="height: 40%;"><div class="label-v">Nov</div></div>
+                <div class="bar-elite" style="height: 60%;"><div class="label-v">Dec</div></div>
+                <div class="bar-elite" style="height: 55%;"><div class="label-v">Jan</div></div>
+                <div class="bar-elite" style="height: 85%;"><div class="label-v">Feb</div></div>
+                <div class="bar-elite active" style="height: 70%;"><div class="label-v">Mar</div></div>
+            </div>
+
+            <div class="stack-v gap-4" style="margin-bottom: var(--s-12);">
+                <div class="stack-h justify-between items-center" style="padding: var(--s-6); background: var(--gray-25); border-radius: var(--r-xl);">
+                    <div class="flex-1">
+                        <h5 style="font-size: 15px; font-weight: 700;">Claims Optimized</h5>
+                        <p style="font-size: 12px; color: var(--gray-500);">AirCover Automation Hub</p>
+                    </div>
+                    <span style="font-size: 18px; font-weight: 800;">$4,200</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

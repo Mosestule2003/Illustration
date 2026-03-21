@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Claim Confirmed</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .p-canvas {
+            flex: 1;
+            overflow-y: auto;
+            background: var(--gray-25);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--s-6);
+        }
+
+        .success-orb {
+            width: 96px;
+            height: 96px;
+            background: var(--black);
+            color: var(--brand-accent);
+            border-radius: var(--r-full);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: var(--s-8);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+            animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .success-orb svg {
+            width: 48px;
+            height: 48px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        .confirmation-card {
+            background: var(--white);
+            border-radius: var(--r-2xl);
+            padding: var(--s-8);
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-100);
+            animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.1s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes slideUpFade {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-size: 28px; line-height: 1.2; margin-bottom: var(--s-3); }
+        p { font-size: 15px; color: var(--gray-500); line-height: 1.5; margin-bottom: var(--s-6); }
+
+        .receipt-detail {
+            background: var(--gray-50);
+            border-radius: var(--r-lg);
+            padding: var(--s-4);
+            margin-bottom: var(--s-8);
+            text-align: left;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--s-2) 0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .receipt-label { color: var(--gray-500); }
+        .receipt-value { color: var(--black); }
+
+        .btn-home {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: var(--gray-100);
+            color: var(--black);
+            border-radius: var(--r-xl);
+            font-size: 16px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-home:active { background: var(--gray-200); transform: scale(0.98); }
+
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="p-canvas no-scrollbar">
+            
+            <div class="success-orb">
+                <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+
+            <div class="confirmation-card">
+                <h1>Escalation<br>Confirmed</h1>
+                <p>The damage claim has been securely transmitted to Airbnb AirCover API.</p>
+
+                <div class="receipt-detail">
+                    <div class="receipt-row">
+                        <span class="receipt-label">Property</span>
+                        <span class="receipt-value" style="font-weight: 800;">Modern Loft 4B</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span class="receipt-label">Claim ID</span>
+                        <span class="receipt-value">#AC-9821-XX</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span class="receipt-label">Resolution Window</span>
+                        <span class="receipt-value">48-72 Hours</span>
+                    </div>
+                </div>
+
+                <a href="manager_dashboard.html" class="btn-home">Return to Insight Hub</a>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Owner Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .profile-header {
+            padding: var(--s-12) var(--s-6) var(--s-8);
+            background: linear-gradient(135deg, #000000 0%, #1c1c1e 100%);
+            color: var(--white);
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: var(--s-12);
+            left: var(--s-6);
+            background: rgba(255,255,255,0.1);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--r-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .back-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.5; }
+
+        .avatar-lg {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--r-full);
+            background: var(--gray-50);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            margin: 0 auto var(--s-4);
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            letter-spacing: 0.15em;
+            padding: var(--s-6) var(--s-6) var(--s-2);
+        }
+
+        .action-list {
+            background: var(--white);
+            border-radius: var(--r-xl);
+            margin: 0 var(--s-6);
+            border: 1px solid var(--gray-100);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .action-item {
+            padding: var(--s-4) var(--s-5);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gray-50);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--trans);
+        }
+
+        .action-item:last-child { border-bottom: none; }
+        .action-item:active { background: var(--gray-50); transform: scale(0.99); }
+        .action-item svg { width: 18px; height: 18px; stroke: var(--gray-400); }
+
+        .trust-badge {
+            background: rgba(255, 215, 0, 0.1);
+            color: #d4af37;
+            padding: 4px 12px;
+            border-radius: var(--r-full);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            display: inline-block;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="iphone-14" style="background: var(--gray-50);">
+        <div class="profile-header">
+            <a href="owner_portfolio_health.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </a>
+            <div style="text-align: center; margin-top: var(--s-2);">
+                <div class="avatar-lg">👤</div>
+                <h1 style="font-size: 26px; margin-bottom: 4px; letter-spacing: -0.02em;">Marc V.</h1>
+                <p style="font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.7); margin-bottom: var(--s-4);">Asset Equity Owner</p>
+                <div class="trust-badge">VERIFIED INVESTOR</div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y" style="padding-top: var(--s-4);">
+            <div class="section-title">Investment Entities</div>
+            <div class="action-list">
+                <a href="#" class="action-item">
+                    <div style="display: flex; gap: var(--s-3); align-items: center;">
+                        <span style="font-size: 20px;">🏢</span>
+                        <span>Marc V. Holdings LLC</span>
+                    </div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="action-item">
+                    <div style="display: flex; gap: var(--s-3); align-items: center;">
+                        <span style="font-size: 20px;">💵</span>
+                        <span>Payout Accounts (2 linked)</span>
+                    </div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="action-item">
+                    <div style="display: flex; gap: var(--s-3); align-items: center;">
+                        <span style="font-size: 20px;">📄</span>
+                        <span>Tax Documents (2025)</span>
+                    </div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </a>
+            </div>
+
+            <div class="section-title">Support & Access</div>
+            <div class="action-list">
+                <a href="#" class="action-item">
+                    <div style="display: flex; gap: var(--s-3); align-items: center;">
+                        <span style="font-size: 20px;">👔</span>
+                        <span>Contact Executive Support</span>
+                    </div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="action-item">
+                    <div style="display: flex; gap: var(--s-3); align-items: center;">
+                        <span style="font-size: 20px;">🔐</span>
+                        <span>Access Management</span>
+                    </div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+            </div>
+
+            <div class="section-title">Security</div>
+            <div class="action-list">
+                <div class="action-item" style="padding-top: var(--s-5); padding-bottom: var(--s-5);">
+                    <div style="display: flex; gap: var(--s-3); align-items: center;">
+                        <span style="font-size: 20px;">🛡️</span>
+                        <span>Two-Factor Auth</span>
+                    </div>
+                    <div style="width: 44px; height: 24px; background: var(--brand-success); border-radius: 12px; position: relative;">
+                        <div style="content: ''; position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; background: var(--white); border-radius: 50%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="padding: var(--s-6); margin-top: var(--s-4);">
+                <a href="panel_1_1_welcome.html" style="display: block; width: 100%; padding: var(--s-4); border: 2px solid rgba(255,59,48,0.15); color: var(--brand-danger); text-align: center; font-weight: 800; border-radius: var(--r-xl); text-decoration: none;">Secure Sign Out</a>
+            </div>
+            
+            <div style="text-align: center; font-size: 11px; color: var(--gray-400); margin-bottom: var(--s-10);">
+                Snapcheck Premium App v2.4.1
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

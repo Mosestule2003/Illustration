@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Manager Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .profile-header {
+            padding: var(--s-12) var(--s-6) var(--s-8);
+            background: var(--white);
+            color: var(--black);
+            position: relative;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .back-btn {
+            position: absolute;
+            top: var(--s-12);
+            left: var(--s-6);
+            background: var(--gray-50);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--r-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--black);
+            text-decoration: none;
+        }
+
+        .back-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.5; }
+
+        .avatar-lg {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--r-xl);
+            background: var(--black);
+            color: var(--brand-accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            font-size: 32px;
+            margin: 0 auto var(--s-4);
+            box-shadow: var(--shadow-md);
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            letter-spacing: 0.1em;
+            padding: var(--s-6) var(--s-6) var(--s-2);
+        }
+
+        .action-list {
+            background: var(--white);
+            border-top: 1px solid var(--gray-100);
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .action-item {
+            padding: var(--s-4) var(--s-6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gray-100);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .action-item:last-child { border-bottom: none; }
+        .action-item:active { background: var(--gray-50); }
+        .action-item svg { width: 18px; height: 18px; stroke: var(--gray-400); }
+
+        .badge-pro {
+            background: var(--brand-accent);
+            color: var(--black);
+            padding: 4px 10px;
+            border-radius: var(--r-full);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="iphone-14" style="background: var(--gray-50);">
+        <div class="profile-header">
+            <a href="manager_dashboard.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </a>
+            <div style="text-align: center; margin-top: var(--s-2);">
+                <div class="avatar-lg">SJ</div>
+                <h1 style="font-size: 24px; margin-bottom: 2px;">Sarah Jenkins</h1>
+                <p style="font-size: 13px; font-weight: 700; color: var(--gray-500); text-transform: uppercase;">Portfolio Manager</p>
+                <div style="margin-top: var(--s-3);">
+                    <span class="badge-pro">PREMIUM PLAN</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y">
+            <div class="section-title">Account</div>
+            <div class="action-list">
+                <a href="#" class="action-item">
+                    <span>Personal Details</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="manager_subscription_plans.html" class="action-item">
+                    <span>Subscription Details</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="action-item">
+                    <span>Change Password</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+            </div>
+
+            <div class="section-title">Portfolios</div>
+            <div class="action-list">
+                <a href="#" class="action-item">
+                    <span>Active Regions (3)</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="manager_crew_assignment.html" class="action-item">
+                    <span>Manage Inspectors (12)</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="action-item">
+                    <span>Approval Workflows</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+            </div>
+
+            <div class="section-title">Notifications</div>
+            <div class="action-list">
+                <a href="#" class="action-item">
+                    <span>Escalation SMS Alerts</span>
+                    <div style="width: 44px; height: 24px; background: var(--black); border-radius: 12px; position: relative;">
+                        <div style="content: ''; position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; background: var(--brand-accent); border-radius: 50%;"></div>
+                    </div>
+                </a>
+                <a href="#" class="action-item">
+                    <span>Daily Email Summaries</span>
+                    <div style="width: 44px; height: 24px; background: var(--black); border-radius: 12px; position: relative;">
+                        <div style="content: ''; position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; background: var(--brand-accent); border-radius: 50%;"></div>
+                    </div>
+                </a>
+            </div>
+            
+            <div style="padding: var(--s-6); margin-top: var(--s-4);">
+                <a href="panel_1_1_welcome.html" style="display: block; width: 100%; padding: var(--s-4); border: 2px solid rgba(255,59,48,0.3); color: var(--brand-danger); text-align: center; font-weight: 800; border-radius: var(--r-md); text-decoration: none;">Sign Out</a>
+            </div>
+            <div style="height: 40px;"></div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Manager Subscription Plans</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-header {
+            padding: var(--s-12) var(--s-6) var(--s-6);
+            background: var(--black);
+            color: var(--white);
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--s-6);
+        }
+
+        .toggle-btn {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            padding: var(--s-2);
+            display: flex;
+            align-items: center;
+        }
+
+        .toggle-btn svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; }
+
+        .pricing-toggle {
+            display: flex;
+            background: rgba(255,255,255,0.1);
+            border-radius: var(--r-full);
+            padding: 4px;
+            margin-bottom: var(--s-6);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .toggle-option {
+            padding: var(--s-2) var(--s-6);
+            border-radius: var(--r-full);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--gray-400);
+        }
+
+        .toggle-option.active {
+            background: var(--white);
+            color: var(--black);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .plan-card {
+            background: var(--white);
+            border-radius: var(--r-lg);
+            padding: var(--s-6);
+            margin: 0 var(--s-6) var(--s-6);
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .plan-card:active {
+            transform: scale(0.98);
+        }
+
+        .plan-card.premium {
+            background: var(--brand-accent);
+            border: 1px solid var(--black);
+            box-shadow: 6px 6px 0 var(--black);
+        }
+
+        .plan-card.ultra {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: var(--s-4);
+            right: var(--s-4);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: var(--r-full);
+        }
+
+        .premium .plan-badge {
+            background: var(--black);
+            color: var(--white);
+        }
+        
+        .ultra .plan-badge {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: var(--black);
+        }
+
+        .plan-name { font-size: 20px; font-weight: 800; margin-bottom: var(--s-2); }
+        .ultra .plan-name { color: var(--white); }
+        
+        .plan-price { font-size: 32px; font-weight: 800; margin-bottom: var(--s-4); display: flex; align-items: baseline; }
+        .plan-price span { font-size: 14px; font-weight: 600; color: var(--gray-500); margin-left: 4px; }
+        .premium .plan-price span { color: rgba(0,0,0,0.6); }
+        .ultra .plan-price span { color: var(--gray-400); }
+
+        .feature-list { margin-bottom: var(--s-6); }
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--s-3);
+            margin-bottom: var(--s-3);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .feature-item svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+        .plan-card:not(.ultra) .feature-item svg { stroke: var(--black); }
+        .ultra .feature-item svg { stroke: var(--brand-accent); }
+        .ultra .feature-item { color: var(--gray-200); }
+
+        .select-btn {
+            width: 100%;
+            padding: var(--s-4);
+            border-radius: var(--r-md);
+            font-weight: 800;
+            font-size: 16px;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            border: var(--border-bold);
+        }
+
+        .basic .select-btn { background: var(--white); color: var(--black); }
+        .premium .select-btn { background: var(--black); color: var(--white); border-color: var(--black); }
+        .ultra .select-btn { background: var(--brand-accent); color: var(--black); border-color: var(--brand-accent); }
+
+        .plans-container {
+            padding-bottom: var(--s-10);
+            background: var(--gray-50);
+            min-height: calc(100vh - 180px);
+            padding-top: var(--s-6);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="iphone-14">
+        <div class="page-header">
+            <div class="header-top">
+                <button class="toggle-btn" onclick="window.location.href='manager_dashboard.html'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                </button>
+                <div style="font-weight: 700; font-size: 16px;">Plans & Billing</div>
+                <div style="width: 24px;"></div>
+            </div>
+            
+            <h1 style="font-size: 28px; line-height: 1.1; margin-bottom: var(--s-6); text-align: center;">Choose your<br><span style="color: var(--brand-accent);">Scale Tier</span></h1>
+            
+            <div class="pricing-toggle">
+                <div class="toggle-option active">Monthly</div>
+                <div class="toggle-option">Annually (Save 20%)</div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y plans-container">
+            <!-- Basic Plan -->
+            <div class="plan-card basic">
+                <div class="plan-name">Basic</div>
+                <div class="plan-price">$49<span>/mo</span></div>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Up to 3 properties
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Basic dispute resolution
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Standard email support
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        5 Inspector accounts
+                    </div>
+                </div>
+                <a href="manager_checkout.html?plan=basic" class="select-btn">Select Basic</a>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="plan-card premium">
+                <div class="plan-badge">Most Popular</div>
+                <div class="plan-name">Premium</div>
+                <div class="plan-price">$149<span>/mo</span></div>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Up to 15 properties
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Advanced AR discrepancy flagging
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Priority 24/7 support
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Unlimited Inspector accounts
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Custom review workflows
+                    </div>
+                </div>
+                <a href="manager_checkout.html?plan=premium" class="select-btn">Select Premium</a>
+            </div>
+
+            <!-- Ultra Plan -->
+            <div class="plan-card ultra">
+                <div class="plan-badge">Enterprise</div>
+                <div class="plan-name">Ultra</div>
+                <div class="plan-price">$399<span>/mo</span></div>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Unlimited properties
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Full AI predictive damage analysis
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Dedicated account manager
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        API access & integrations
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Custom legal compliance reporting
+                    </div>
+                </div>
+                <a href="manager_checkout.html?plan=ultra" class="select-btn">Contact Sales</a>
+            </div>
+            
+            <div style="padding: var(--s-6); text-align: center; color: var(--gray-500); font-size: 13px;">
+                All plans include a 14-day free trial. Change or cancel your plan at any time.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Inspector Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .profile-header {
+            padding: var(--s-12) var(--s-6) var(--s-8);
+            background: var(--black);
+            color: var(--white);
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: var(--s-12);
+            left: var(--s-6);
+            background: rgba(255,255,255,0.1);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--r-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .back-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.5; }
+
+        .avatar-lg {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--r-xl);
+            background: var(--brand-accent);
+            color: var(--black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            font-size: 32px;
+            margin: 0 auto var(--s-4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--s-4);
+            padding: var(--s-6);
+            margin-top: -24px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--r-lg);
+            padding: var(--s-4);
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-val { font-size: 24px; font-weight: 800; }
+        .stat-lbl { font-size: 11px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; margin-top: 4px; }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            letter-spacing: 0.1em;
+            padding: var(--s-4) var(--s-6) var(--s-2);
+        }
+
+        .action-list {
+            background: var(--white);
+            border-top: 1px solid var(--gray-100);
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .action-item {
+            padding: var(--s-4) var(--s-6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gray-100);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .action-item:last-child { border-bottom: none; }
+        .action-item:active { background: var(--gray-50); }
+        .action-item svg { width: 18px; height: 18px; stroke: var(--gray-400); }
+
+        .toggle-switch {
+            width: 44px;
+            height: 24px;
+            background: var(--brand-success);
+            border-radius: 12px;
+            position: relative;
+        }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 20px;
+            height: 20px;
+            background: var(--white);
+            border-radius: 50%;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="iphone-14" style="background: var(--gray-50);">
+        <div class="profile-header">
+            <a href="inspector_dashboard.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </a>
+            <div style="text-align: center; margin-top: var(--s-2);">
+                <div class="avatar-lg">MB</div>
+                <h1 style="font-size: 24px; margin-bottom: 2px;">Marcus Bell</h1>
+                <p style="font-size: 13px; font-weight: 700; color: var(--brand-accent); text-transform: uppercase;">Field Inspector • Vancouver</p>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-val">42</div>
+                    <div class="stat-lbl">This Week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val">98%</div>
+                    <div class="stat-lbl">Accuracy Ratting</div>
+                </div>
+            </div>
+
+            <div class="section-title">Status</div>
+            <div class="action-list">
+                <div class="action-item">
+                    <span>Available for Dispatch</span>
+                    <div class="toggle-switch"></div>
+                </div>
+            </div>
+
+            <div class="section-title">Preferences</div>
+            <div class="action-list">
+                <a href="#" class="action-item">
+                    <span>Notification Settings</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="action-item">
+                    <span>Offline Sync Area</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="action-item">
+                    <span>Edit Personal Details</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+            </div>
+
+            <div style="padding: var(--s-6); margin-top: var(--s-4);">
+                <a href="panel_1_1_welcome.html" style="display: block; width: 100%; padding: var(--s-4); background: rgba(255,59,48,0.1); color: var(--brand-danger); text-align: center; font-weight: 800; border-radius: var(--r-md); text-decoration: none;">Log Out</a>
+            </div>
+            <div style="height: 40px;"></div>
+        </div>
+    </div>
+</body>
+</html>
+
