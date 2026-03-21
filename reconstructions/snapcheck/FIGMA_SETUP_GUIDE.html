@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapcheck - Figma Setup Guide</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: var(--gray-25);
+        }
+
+        .guide-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .guide-header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .guide-header h1 {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .guide-header p {
+            font-size: 18px;
+            color: var(--gray-500);
+        }
+
+        .step {
+            background: var(--white);
+            border-radius: var(--r-xl);
+            padding: 40px;
+            margin-bottom: 32px;
+            border: 1px solid var(--gray-100);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: var(--brand-accent);
+            border-radius: var(--r-full);
+            color: var(--black);
+            font-weight: 800;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .step h2 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .step p {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .step ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+
+        .step li {
+            padding: 12px 0;
+            padding-left: 32px;
+            position: relative;
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .step li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--brand-accent);
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .code-block {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--r-lg);
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            color: var(--text-main);
+        }
+
+        .note-box {
+            background: rgba(185, 255, 102, 0.1);
+            border-left: 4px solid var(--brand-accent);
+            border-radius: var(--r-lg);
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .note-box strong {
+            color: var(--brand-accent);
+        }
+
+        .warning-box {
+            background: rgba(255, 59, 48, 0.1);
+            border-left: 4px solid var(--brand-danger);
+            border-radius: var(--r-lg);
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning-box strong {
+            color: var(--brand-danger);
+        }
+
+        .checklist {
+            background: var(--gray-25);
+            border-radius: var(--r-lg);
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            font-size: 16px;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 16px;
+            cursor: pointer;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 15px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 16px;
+            border: 1px solid var(--gray-100);
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background: var(--gray-50);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .comparison-table tr:hover {
+            background: var(--gray-25);
+        }
+
+        .file-tree {
+            background: var(--gray-50);
+            border-radius: var(--r-lg);
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            color: var(--text-main);
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .resource-card {
+            background: var(--white);
+            border: 1px solid var(--brand-accent);
+            border-radius: var(--r-lg);
+            padding: 20px;
+            margin: 16px 0;
+        }
+
+        .resource-card h4 {
+            color: var(--brand-accent);
+            margin-bottom: 8px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--brand-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        .back-button:hover {
+            color: var(--brand-primary);
+        }
+
+        @media (max-width: 768px) {
+            .guide-container {
+                padding: 40px 20px;
+            }
+
+            .guide-header h1 {
+                font-size: 32px;
+            }
+
+            .step {
+                padding: 24px;
+            }
+
+            .comparison-table {
+                font-size: 14px;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="guide-container">
+        <a href="index.html" class="back-button">← Back to Design System</a>
+
+        <div class="guide-header">
+            <h1>Figma Integration Setup</h1>
+            <p>Complete guide to import Snapcheck panels into Figma using Builder.io</p>
+        </div>
+
+        <!-- Prerequisites -->
+        <div class="step">
+            <div class="step-number">📋</div>
+            <h2>Prerequisites</h2>
+            <p>Before starting, ensure you have:</p>
+            <ul>
+                <li>Figma account with edit access</li>
+                <li>Builder.io Figma plugin installed</li>
+                <li>Access to Snapcheck HTML/CSS files</li>
+                <li>Node.js (if running local dev server)</li>
+            </ul>
+            <div class="note-box">
+                <strong>📌 Note:</strong> Install the Builder.io Figma plugin from the Figma Community: search "Builder.io" in the plugins menu.
+            </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step">
+            <div class="step-number">1</div>
+            <h2>Set Up Your Development Environment</h2>
+            <p>First, ensure the Snapcheck panels are accessible locally or through a web server.</p>
+            
+            <h4 style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Option A: Local File Server</h4>
+            <p>If you have a local dev server running:</p>
+            <div class="code-block">
+# Navigate to project directory
+cd reconstructions/snapcheck
+
+# Start a simple HTTP server (Python 3)
+python3 -m http.server 8000
+
+# Or using Node.js with http-server
+npx http-server -p 8000
+            </div>
+            <p>Then open: <code style="background: var(--gray-50); padding: 4px 8px; border-radius: 4px;">http://localhost:8000</code></p>
+
+            <h4 style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Option B: Using Builder.io Cloud</h4>
+            <p>Upload your project directly to Builder.io:</p>
+            <ul>
+                <li>Create a Builder.io account if you don't have one</li>
+                <li>Import your HTML/CSS project</li>
+                <li>Get the public URL for your design pages</li>
+            </ul>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step">
+            <div class="step-number">2</div>
+            <h2>Create Figma File & Prepare Workspace</h2>
+            <p>Create a new Figma file for your design system:</p>
+            <ul>
+                <li>Create a new Figma file named "Snapcheck Design System"</li>
+                <li>Create pages for each section:
+                    <ul style="margin-top: 12px; padding-left: 32px;">
+                        <li>🔐 Auth & Onboarding (Section 1)</li>
+                        <li>🔍 Inspector Workflow (Section A)</li>
+                        <li>👨‍💼 Manager Hub (Section B)</li>
+                        <li>🏠 Owner Dashboard (Section C)</li>
+                        <li>⚠️ System & Status (Section E)</li>
+                        <li>⚙️ Components (Shared Library)</li>
+                    </ul>
+                </li>
+                <li>Set artboard size to 390×844px (iPhone 14)</li>
+            </ul>
+
+            <div class="note-box">
+                <strong>💡 Tip:</strong> Use Figma's "Styles" panel to create color styles for each token (--brand-primary, --gray-50, etc.). This makes future updates easier.
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step">
+            <div class="step-number">3</div>
+            <h2>Install & Configure Builder.io Plugin</h2>
+            <p>Use the Builder.io plugin to connect your HTML to Figma:</p>
+            <ul>
+                <li>Open Figma → Plugins → Browse Plugins Community</li>
+                <li>Search for "Builder.io" and install</li>
+                <li>Right-click on your frame → "Run Plugin" → "Builder.io"</li>
+                <li>Connect your Builder.io account</li>
+                <li>Configure the plugin to point to your local/cloud server</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>⚠️ Important:</strong> Ensure CORS is enabled if accessing from Builder.io cloud. For local development, the plugin should work automatically.
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step">
+            <div class="step-number">4</div>
+            <h2>Import First Panel</h2>
+            <p>Start with a simple panel (e.g., "Welcome Screen") to test the workflow:</p>
+            <ul>
+                <li>In Figma, create a new frame (390×844px)</li>
+                <li>Open Builder.io plugin</li>
+                <li>Paste the URL: <code style="background: var(--gray-50); padding: 4px 8px; border-radius: 4px;">http://localhost:8000/panel_1_1_welcome.html</code></li>
+                <li>Click "Import"</li>
+                <li>Review the imported design for accuracy</li>
+            </ul>
+
+            <div class="note-box">
+                <strong>🎨 Tip:</strong> The plugin converts HTML elements to Figma components. Review the layer structure and adjust constraints as needed for responsiveness.
+            </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step">
+            <div class="step-number">5</div>
+            <h2>Create Component Library</h2>
+            <p>Build reusable components in Figma for consistency:</p>
+            
+            <h4 style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Essential Components:</h4>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>States</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Button</strong></td>
+                        <td>Black, Accent, Outline</td>
+                        <td>Primary actions (58px height)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Input Field</strong></td>
+                        <td>Default, Focus, Error</td>
+                        <td>Form inputs (56px height)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Card</strong></td>
+                        <td>Default, Hover, Active</td>
+                        <td>Content containers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Avatar</strong></td>
+                        <td>Online, Offline, Badge</td>
+                        <td>User identification</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Status Badge</strong></td>
+                        <td>Urgent, Ready, Default</td>
+                        <td>Status indicators</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Toggle</strong></td>
+                        <td>On, Off</td>
+                        <td>Settings controls</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <strong>💡 Pro Tip:</strong> Use Figma variants to manage component states (default, hover, active, disabled) efficiently. This reduces component bloat.
+            </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step">
+            <div class="step-number">6</div>
+            <h2>Import All Panels Systematically</h2>
+            <p>Import remaining panels following this order:</p>
+            
+            <h4 style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Recommended Import Order:</h4>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span><strong>Section 1:</strong> Welcome → Login → Onboarding (4) → Role Selection</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span><strong>Section A:</strong> Task Dashboard → Unit Detail → AR Alignment → Inspection Summary</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span><strong>Section B:</strong> Manager Dashboard → Review Center → Task Assignment</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span><strong>Section C:</strong> Owner Dashboard → Portfolio Health → ROI Financials</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span><strong>Section E:</strong> Connection Warning → Syncing Status → Low Light</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span><strong>Utilities:</strong> Sidebars → Settings → Chat Views</span>
+                </div>
+            </div>
+
+            <p style="margin-top: 20px;">For each panel:</p>
+            <ul>
+                <li>Create a new frame on appropriate page</li>
+                <li>Import using Builder.io plugin</li>
+                <li>Replace hardcoded colors with Figma color styles</li>
+                <li>Replace inline text with shared text styles</li>
+                <li>Swap duplicate elements with components</li>
+            </ul>
+        </div>
+
+        <!-- Step 7 -->
+        <div class="step">
+            <div class="step-number">7</div>
+            <h2>Create Design Tokens in Figma</h2>
+            <p>Document all design tokens as Figma styles:</p>
+            
+            <h4 style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Colors Group:</h4>
+            <div class="code-block">
+Colors/
+├── Brand/
+│   ├── Primary (Black #000)
+│   ├── Accent (Green #B9FF66)
+│   ├── Secondary (Blue #007AFF)
+│   ├── Success (#34C759)
+│   └── Danger (#FF3B30)
+├── Neutrals/
+│   ├── White
+│   ├── Gray-50 through Gray-900
+│   └── Background/Text semantic colors
+└── Status/
+    ├── Active (Accent)
+    ├── Success (Success)
+    └── Error (Danger)
+            </div>
+
+            <h4 style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Typography Group:</h4>
+            <div class="code-block">
+Typography/
+├── Heading 1 (34px, 800 weight)
+├── Heading 2 (28px, 700 weight)
+├── Heading 3 (22px, 700 weight)
+├── Heading 4 (18px, 600 weight)
+├── Body (16px, 500 weight)
+├── Small (13px, 400 weight)
+└── Caption (11px, 600 weight)
+            </div>
+
+            <div class="note-box">
+                <strong>💡 Tip:</strong> Use Figma's "Publish Styles" to create a shared library that can be used across files.
+            </div>
+        </div>
+
+        <!-- Step 8 -->
+        <div class="step">
+            <div class="step-number">8</div>
+            <h2>Set Up Bidirectional Sync</h2>
+            <p>Connect your Figma design to code for continuous updates:</p>
+            <ul>
+                <li>Enable Builder.io's "Sync to Code" feature</li>
+                <li>Connect your GitHub/GitLab repository</li>
+                <li>Configure branch strategy (main, develop, feature branches)</li>
+                <li>Set up webhooks for automatic updates</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>⚠️ Important:</strong> Review code changes before merging. Figma exports might need refinement for production quality.
+            </div>
+
+            <div class="resource-card">
+                <h4>Resources:</h4>
+                <ul style="margin: 0; padding-left: 32px;">
+                    <li>Builder.io Sync Documentation: https://www.builder.io/c/docs/guides/sync</li>
+                    <li>Figma API Reference: https://www.figma.com/developers/api</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Step 9 -->
+        <div class="step">
+            <div class="step-number">9</div>
+            <h2>Document Design System</h2>
+            <p>Create documentation within Figma:</p>
+            <ul>
+                <li>Add a "Documentation" page with usage guidelines</li>
+                <li>Include component anatomy (padding, spacing, typography)</li>
+                <li>Document color usage and contrast ratios (WCAG compliance)</li>
+                <li>Add interaction states (hover, active, disabled)</li>
+                <li>Create a "Do's & Don'ts" section</li>
+            </ul>
+
+            <div class="note-box">
+                <strong>💡 Tip:</strong> Use Figma's "Prototyping" to create interactive demonstrations of user flows.
+            </div>
+        </div>
+
+        <!-- Step 10 -->
+        <div class="step">
+            <div class="step-number">10</div>
+            <h2>Publish & Share Library</h2>
+            <p>Make your design system available to the team:</p>
+            <ul>
+                <li>Right-click on components → "Publish styles/components"</li>
+                <li>Add descriptive names and documentation</li>
+                <li>Set up team workspace for shared access</li>
+                <li>Create a design system guide document</li>
+                <li>Share Figma file link with team</li>
+            </ul>
+
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span>All 47 panels imported</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span>Component library created</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span>Design tokens documented</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span>Color styles published</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span>Typography styles created</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span>Bidirectional sync configured</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span>Documentation complete</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox">
+                    <span>Team access granted</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Troubleshooting -->
+        <div class="step">
+            <div class="step-number">❓</div>
+            <h2>Troubleshooting</h2>
+            
+            <h4 style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Common Issues:</h4>
+            
+            <div style="margin: 20px 0;">
+                <strong>❌ Plugin fails to load HTML</strong>
+                <p style="margin-top: 8px; color: var(--gray-500);">Ensure CORS is enabled and the server is running. Check browser console for errors.</p>
+            </div>
+
+            <div style="margin: 20px 0;">
+                <strong>❌ Styling doesn't import correctly</strong>
+                <p style="margin-top: 8px; color: var(--gray-500);">CSS variables might not import. Manually apply colors using Figma's color picker or import as SVG instead.</p>
+            </div>
+
+            <div style="margin: 20px 0;">
+                <strong>❌ Components appear as separate instances</strong>
+                <p style="margin-top: 8px; color: var(--gray-500);">Group similar elements and convert to components manually for better organization.</p>
+            </div>
+
+            <div style="margin: 20px 0;">
+                <strong>❌ Sync between Figma and Code broken</strong>
+                <p style="margin-top: 8px; color: var(--gray-500);">Verify GitHub token, branch settings, and webhook configuration in Builder.io settings.</p>
+            </div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="step">
+            <div class="step-number">⚡</div>
+            <h2>Quick Reference</h2>
+            
+            <h4 style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">File Locations:</h4>
+            <div class="file-tree">/reconstructions/snapcheck/
+├── index.html              # Design system overview
+├── styles.css              # Global tokens & base styles
+├── components.css          # Component library
+├── DESIGN_SYSTEM.md        # Design documentation
+├── FIGMA_SETUP_GUIDE.html  # This file
+└── panel_*.html            # Individual panels</div>
+
+            <h4 style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Key URLs:</h4>
+            <ul>
+                <li>Local server: <code style="background: var(--gray-50); padding: 4px 8px; border-radius: 4px;">http://localhost:8000</code></li>
+                <li>Builder.io: <code style="background: var(--gray-50); padding: 4px 8px; border-radius: 4px;">https://app.builder.io</code></li>
+                <li>Figma: <code style="background: var(--gray-50); padding: 4px 8px; border-radius: 4px;">https://www.figma.com</code></li>
+            </ul>
+
+            <h4 style="font-size: 18px; margin-top: 24px; margin-bottom: 12px;">Design Token Values:</h4>
+            <ul>
+                <li>iPhone frame: 390×844px</li>
+                <li>Button height: 58px</li>
+                <li>Input height: 56px</li>
+                <li>Base spacing: 4px (scale up: 8, 12, 16, 20, 24, 32, 40, 48, 64)</li>
+                <li>Base radius: --r-lg (16px) for most elements</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="step" style="text-align: center; background: rgba(185, 255, 102, 0.05); border: 2px solid var(--brand-accent);">
+            <h2>🎉 Ready to Start?</h2>
+            <p style="font-size: 18px; color: var(--gray-600);">Follow these steps to import Snapcheck into Figma and create an editable design system.</p>
+            <a href="index.html" class="btn btn-black" style="max-width: 300px; margin: 30px auto 0;">View Design System</a>
+        </div>
+    </div>
+</body>
+</html>
